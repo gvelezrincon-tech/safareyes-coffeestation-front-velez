@@ -1,3 +1,4 @@
+import { minutosTranscurridos } from '../utils/fechas';
 import { EstadoPedido, PedidoDTO } from './dto/pedido-dto';
 import { LineaPedido } from './linea-pedido';
 
@@ -78,6 +79,6 @@ export class Pedido {
 
   /** Minutos que han pasado desde que se hizo el pedido (útil en el tablero de barra). */
   minutosDesde(ahora: Date = new Date()): number {
-    return Math.floor((ahora.getTime() - this.fechaHora.getTime()) / 60000);
+    return minutosTranscurridos(this.fechaHora, ahora);
   }
 }

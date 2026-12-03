@@ -1,3 +1,4 @@
+import { redondear } from '../utils/precios';
 import { VentasDiaDTO, VentasHoraDTO } from './dto/informe-dto';
 
 /** Ventas de una hora del día. */
@@ -49,7 +50,7 @@ export class VentasDia {
 
   /** Importe medio por pedido, redondeado a 2 decimales (0 si no hubo ventas). */
   get ticketMedio(): number {
-    return this.sinVentas ? 0 : Math.round((this.total / this.numeroPedidos) * 100) / 100;
+    return this.sinVentas ? 0 : redondear(this.total / this.numeroPedidos);
   }
 
   /** Hora con más facturación del día, o null si no hubo ventas. */

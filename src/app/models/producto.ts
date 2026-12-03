@@ -1,3 +1,4 @@
+import { formatearPrecio } from '../utils/precios';
 import { ProductoDTO } from './dto/producto-dto';
 
 /** Producto de la carta de CoffeeStation, con su comportamiento. */
@@ -23,6 +24,11 @@ export class Producto {
       dto.categoria,
       dto.alergenos ?? [],
     );
+  }
+
+  /** Precio para mostrar: "1,35 €". */
+  get precioFormateado(): string {
+    return formatearPrecio(this.precio);
   }
 
   /** true si ahora mismo está agotado. */

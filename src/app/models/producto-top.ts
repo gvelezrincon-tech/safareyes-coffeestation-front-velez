@@ -1,3 +1,4 @@
+import { redondear } from '../utils/precios';
 import { ProductoTopDTO } from './dto/informe-dto';
 
 /** Una posición del ranking de productos más vendidos. */
@@ -23,9 +24,7 @@ export class ProductoTop {
 
   /** Precio medio al que se ha vendido cada unidad, redondeado a 2 decimales. */
   get precioMedio(): number {
-    return this.unidadesVendidas === 0
-      ? 0
-      : Math.round((this.importe / this.unidadesVendidas) * 100) / 100;
+    return this.unidadesVendidas === 0 ? 0 : redondear(this.importe / this.unidadesVendidas);
   }
 
   /** true si está en el podio (primeras 3 posiciones). */

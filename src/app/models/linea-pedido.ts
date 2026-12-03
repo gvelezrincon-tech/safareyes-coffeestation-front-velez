@@ -1,3 +1,4 @@
+import { redondear } from '../utils/precios';
 import { LineaPedidoDTO } from './dto/pedido-dto';
 
 /** Línea de un pedido ya creado: producto, cantidad y precio que se cobró (RN-03). */
@@ -16,6 +17,6 @@ export class LineaPedido {
 
   /** Importe de la línea: precio unitario × cantidad, redondeado a 2 decimales. */
   get importe(): number {
-    return Math.round(this.precioUnitario * this.cantidad * 100) / 100;
+    return redondear(this.precioUnitario * this.cantidad);
   }
 }

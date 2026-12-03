@@ -1,3 +1,4 @@
+import { formatearPrecio, redondear } from '../utils/precios';
 import { CuponDTO, TipoCupon } from './dto/cupon-dto';
 
 /**
@@ -72,7 +73,7 @@ export abstract class Cupon {
       return 0;
     }
     const descuento = Math.min(this.calcular(subtotal), subtotal);
-    return Math.round(descuento * 100) / 100;
+    return redondear(descuento);
   }
 }
 
@@ -98,7 +99,7 @@ export class CuponImporteFijo extends Cupon {
   }
 
   get descripcion(): string {
-    return `${this.valor.toFixed(2).replace('.', ',')} €`;
+    return formatearPrecio(this.valor);
   }
 
   protected calcular(): number {

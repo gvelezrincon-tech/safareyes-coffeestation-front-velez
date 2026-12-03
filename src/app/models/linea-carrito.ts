@@ -1,3 +1,4 @@
+import { redondear } from '../utils/precios';
 import { Producto } from './producto';
 
 /** Línea del carrito: un producto y cuántas unidades se quieren. */
@@ -9,6 +10,6 @@ export class LineaCarrito {
 
   /** Importe de la línea: precio × cantidad, redondeado a 2 decimales. */
   get importe(): number {
-    return Math.round(this.producto.precio * this.cantidad * 100) / 100;
+    return redondear(this.producto.precio * this.cantidad);
   }
 }

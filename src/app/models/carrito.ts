@@ -1,3 +1,4 @@
+import { redondear } from '../utils/precios';
 import { LineaPedidoRequest, PedidoRequest } from './dto/pedido-dto';
 import { LineaCarrito } from './linea-carrito';
 import { Producto } from './producto';
@@ -31,8 +32,7 @@ export class Carrito {
 
   /** Suma de los importes de todas las líneas, redondeada a 2 decimales. */
   get subtotal(): number {
-    const suma = this._lineas.reduce((total, l) => total + l.importe, 0);
-    return Math.round(suma * 100) / 100;
+    return redondear(this._lineas.reduce((total, l) => total + l.importe, 0));
   }
 
   /**
