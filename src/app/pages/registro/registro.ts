@@ -1,9 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { RegistroRequest } from '../../models/dto/auth-dto';
 
+/** Registro de un cliente nuevo (POST /auth/registro). Se conecta con AuthService en la semana del login. */
 @Component({
-  imports: [],
+  imports: [FormsModule, RouterLink],
   selector: 'app-registro',
   styleUrl: './registro.scss',
   templateUrl: './registro.html',
 })
-export class Registro {}
+export class Registro {
+  readonly enviando = signal(false);
+  readonly error = signal<string | null>(null);
+  readonly erroresCampos = signal<Record<string, string>>({});
+
+  protected datos: RegistroRequest = { nombre: '', email: '', password: '', dni: '' };
+  protected repetirPassword = '';
+
+  registrarse(): void {
+    // semana del login: comprobar que las contraseñas coinciden y AuthService.registro(datos)
+  }
+}

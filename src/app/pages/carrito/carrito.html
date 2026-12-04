@@ -1,1 +1,92 @@
-<p>Carrito funciona oleee!</p>
+<h1 class="h3 mb-3"><i class="bi bi-cart3 text-cafe"></i> Tu pedido</h1>
+
+@if (lineas().length === 0) {
+  <app-estado-vacio icono="cart-x" mensaje="El carrito está vacío.">
+    <a routerLink="/carta" class="btn btn-cafe">Ver la carta</a>
+  </app-estado-vacio>
+} @else {
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <ul class="list-group shadow-sm">
+        @for (linea of lineas(); track linea.producto.id) {
+          <app-linea-carrito
+            [linea]="linea"
+            (cambiarCantidad)="cambiarCantidad(linea, $event)"
+            (quitar)="quitar(linea)"
+          />
+        }
+      </ul>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <!-- Cupón -->
+          <form class="mb-3" (ngSubmit)="validarCupon()">
+            <label for="cupon" class="form-label">Cupón de descuento</label>
+            <div class="input-group">
+              <input
+                id="cupon"
+                name="cupon"
+                class="form-control text-uppercase"
+                placeholder="CAFE-10"
+                [(ngModel)]="codigoCupon"
+              />
+              <button class="btn btn-outline-secondary" type="submit">Aplicar</button>
+            </div>
+            @if (cupon(); as c) {
+              <div
+                class="small mt-1"
+                [class.text-success]="c.valido"
+                [class.text-danger]="!c.valido"
+              >
+                {{ c.mensaje }}
+              </div>
+            }
+          </form>
+
+          <!-- DNI de socio FitZone (lo rellena el barista) -->
+          <div class="mb-3">
+            <label for="dni" class="form-label"
+              >DNI de socio FitZone <small class="text-secondary">(opcional)</small></label
+            >
+            <input
+              id="dni"
+              name="dni"
+              class="form-control"
+              placeholder="12345678Z"
+              [(ngModel)]="dniSocio"
+            />
+            <div class="form-text">
+              10 % de descuento. No se acumula con el cupón: se aplica el mayor.
+            </div>
+          </div>
+
+          <!-- Importes -->
+          <dl class="row mb-0">
+            <dt class="col-7 fw-normal">Subtotal</dt>
+            <dd class="col-5 text-end">{{ formatearPrecio(subtotal()) }}</dd>
+            <dt class="col-7 fw-normal">Descuento</dt>
+            <dd class="col-5 text-end text-success">-{{ formatearPrecio(descuento()) }}</dd>
+            <dt class="col-7 fw-normal small text-secondary">Base imponible</dt>
+            <dd class="col-5 text-end small text-secondary">{{ formatearPrecio(base()) }}</dd>
+            <dt class="col-7 fw-normal small text-secondary">IVA (10 %)</dt>
+            <dd class="col-5 text-end small text-secondary">{{ formatearPrecio(iva()) }}</dd>
+            <dt class="col-7 fs-5">Total</dt>
+            <dd class="col-5 text-end fs-5 fw-bold">{{ formatearPrecio(total()) }}</dd>
+          </dl>
+
+          @if (error()) {
+            <div class="alert alert-danger mt-3 mb-0">{{ error() }}</div>
+          }
+          <button class="btn btn-cafe w-100 mt-3" [disabled]="enviando()" (click)="hacerPedido()">
+            @if (enviando()) {
+              <span class="spinner-border spinner-border-sm"></span>
+            }
+            Hacer pedido
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

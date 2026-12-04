@@ -1,1 +1,113 @@
-<p>Formulario de producto funciona oleee!</p>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/admin">Administración</a></li>
+    <li class="breadcrumb-item"><a routerLink="/admin/productos">Carta</a></li>
+    <li class="breadcrumb-item active" aria-current="page">
+      {{ esEdicion ? 'Editar producto ' + id : 'Nuevo producto' }}
+    </li>
+  </ol>
+</nav>
+
+<h1 class="h3 mb-3">{{ esEdicion ? 'Editar producto' : 'Nuevo producto' }}</h1>
+
+<form
+  class="card card-body shadow-sm"
+  style="max-width: 48rem"
+  #formulario="ngForm"
+  (ngSubmit)="guardar()"
+>
+  <div class="row g-3">
+    <div class="col-md-8">
+      <label for="nombre" class="form-label">Nombre *</label>
+      <input
+        id="nombre"
+        name="nombre"
+        class="form-control"
+        required
+        maxlength="100"
+        [(ngModel)]="datos.nombre"
+        [class.is-invalid]="erroresCampos()['nombre']"
+      />
+      <div class="invalid-feedback">{{ erroresCampos()['nombre'] }}</div>
+    </div>
+
+    <div class="col-md-4">
+      <label for="precio" class="form-label">Precio (IVA incluido) *</label>
+      <div class="input-group has-validation">
+        <input
+          id="precio"
+          name="precio"
+          type="number"
+          min="0.01"
+          step="0.01"
+          class="form-control"
+          required
+          [(ngModel)]="datos.precio"
+          [class.is-invalid]="erroresCampos()['precio']"
+        />
+        <span class="input-group-text">€</span>
+        <div class="invalid-feedback">{{ erroresCampos()['precio'] }}</div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <label for="descripcion" class="form-label">Descripción</label>
+      <textarea
+        id="descripcion"
+        name="descripcion"
+        rows="2"
+        maxlength="255"
+        class="form-control"
+        [(ngModel)]="datos.descripcion"
+      ></textarea>
+    </div>
+
+    <div class="col-md-6">
+      <label for="categoria" class="form-label">Categoría *</label>
+      <select
+        id="categoria"
+        name="categoria"
+        class="form-select"
+        required
+        [(ngModel)]="datos.categoriaId"
+      >
+        <option [ngValue]="0" disabled>Elige una categoría</option>
+        @for (c of categorias(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-12">
+      <span class="form-label d-block">Alérgenos</span>
+      @for (a of alergenos(); track a.id) {
+        <div class="form-check form-check-inline">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            [id]="'alergeno-' + a.id"
+            [checked]="datos.alergenosIds?.includes(a.id)"
+            (change)="alternarAlergeno(a.id, $any($event.target).checked)"
+          />
+          <label class="form-check-label" [for]="'alergeno-' + a.id">{{ a.nombre }}</label>
+        </div>
+      } @empty {
+        <small class="text-secondary">La lista de alérgenos se cargará de la API.</small>
+      }
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger mt-3 mb-0">{{ error() }}</div>
+  }
+
+  <div class="d-flex gap-2 mt-4">
+    <button type="submit" class="btn btn-cafe" [disabled]="formulario.invalid || guardando()">
+      @if (guardando()) {
+        <span class="spinner-border spinner-border-sm"></span>
+      }
+      {{ esEdicion ? 'Guardar cambios' : 'Crear producto' }}
+    </button>
+    <a class="btn btn-outline-secondary" routerLink="/admin/productos">Cancelar</a>
+  </div>
+</form>

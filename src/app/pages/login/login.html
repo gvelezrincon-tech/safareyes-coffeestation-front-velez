@@ -1,1 +1,49 @@
-<p>Login funciona oleee!</p>
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <form class="card card-body shadow-sm" #formulario="ngForm" (ngSubmit)="entrar()">
+      <h1 class="h4 text-center mb-3"><i class="bi bi-cup-hot-fill text-cafe"></i> Entrar</h1>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          class="form-control"
+          required
+          autocomplete="username"
+          [(ngModel)]="datos.email"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          class="form-control"
+          required
+          autocomplete="current-password"
+          [(ngModel)]="datos.password"
+        />
+      </div>
+
+      @if (error()) {
+        <div class="alert alert-danger">{{ error() }}</div>
+      }
+      <button
+        type="submit"
+        class="btn btn-cafe w-100"
+        [disabled]="formulario.invalid || enviando()"
+      >
+        @if (enviando()) {
+          <span class="spinner-border spinner-border-sm"></span>
+        }
+        Entrar
+      </button>
+      <p class="text-center small mt-3 mb-0">
+        ¿No tienes cuenta? <a routerLink="/registro">Regístrate</a>
+      </p>
+    </form>
+  </div>
+</div>

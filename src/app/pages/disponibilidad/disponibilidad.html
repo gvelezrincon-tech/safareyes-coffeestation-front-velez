@@ -1,1 +1,79 @@
-<p>Disponibilidad funciona oleee!</p>
+<h1 class="h3 mb-3"><i class="bi bi-toggles text-cafe"></i> Disponibilidad</h1>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header fw-semibold">Categorías</div>
+      <ul class="list-group list-group-flush">
+        @for (categoria of categorias(); track categoria.id) {
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span
+              >{{ categoria.nombre }}
+              <small class="text-secondary">({{ categoria.productosActivos }})</small></span
+            >
+            <div class="form-check form-switch mb-0">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                [checked]="categoria.disponible"
+                (change)="cambiarCategoria(categoria, $any($event.target).checked)"
+                [attr.aria-label]="'Disponible ' + categoria.nombre"
+              />
+            </div>
+          </li>
+        } @empty {
+          <li class="list-group-item text-secondary small">Sin categorías</li>
+        }
+      </ul>
+      <div class="card-footer small text-secondary">
+        Al apagar una categoría se agotan todos sus productos.
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header fw-semibold">Productos</div>
+      @if (productos().length === 0) {
+        <app-estado-vacio icono="cup-straw" mensaje="No hay productos para mostrar." />
+      } @else {
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th class="text-end">Disponible</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (producto of productos(); track producto.id) {
+              <tr>
+                <td>{{ producto.nombre }}</td>
+                <td>{{ producto.categoria }}</td>
+                <td>{{ formatearPrecio(producto.precio) }}</td>
+                <td class="text-end">
+                  <div class="form-check form-switch d-inline-block mb-0">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      role="switch"
+                      [checked]="producto.disponible"
+                      (change)="cambiarProducto(producto, $any($event.target).checked)"
+                      [attr.aria-label]="'Disponible ' + producto.nombre"
+                    />
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  </div>
+</div>

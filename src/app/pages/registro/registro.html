@@ -1,1 +1,85 @@
-<p>Registro funciona oleee!</p>
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-5">
+    <form class="card card-body shadow-sm" #formulario="ngForm" (ngSubmit)="registrarse()">
+      <h1 class="h4 text-center mb-3">Crear una cuenta</h1>
+
+      <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input
+          id="nombre"
+          name="nombre"
+          class="form-control"
+          required
+          autocomplete="name"
+          [(ngModel)]="datos.nombre"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          class="form-control"
+          required
+          autocomplete="email"
+          [(ngModel)]="datos.email"
+          [class.is-invalid]="erroresCampos()['email']"
+        />
+        <div class="invalid-feedback">{{ erroresCampos()['email'] }}</div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-sm-6">
+          <label for="password" class="form-label">Contraseña</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            class="form-control"
+            required
+            minlength="6"
+            autocomplete="new-password"
+            [(ngModel)]="datos.password"
+          />
+        </div>
+        <div class="col-sm-6">
+          <label for="repetir" class="form-label">Repite la contraseña</label>
+          <input
+            id="repetir"
+            name="repetir"
+            type="password"
+            class="form-control"
+            required
+            autocomplete="new-password"
+            [(ngModel)]="repetirPassword"
+          />
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="dni" class="form-label"
+          >DNI <small class="text-secondary">(opcional)</small></label
+        >
+        <input
+          id="dni"
+          name="dni"
+          class="form-control"
+          placeholder="12345678Z"
+          [(ngModel)]="datos.dni"
+        />
+        <div class="form-text">Si eres socio de FitZone, tendrás un 10 % de descuento.</div>
+      </div>
+
+      @if (error()) {
+        <div class="alert alert-danger">{{ error() }}</div>
+      }
+      <button
+        type="submit"
+        class="btn btn-cafe w-100"
+        [disabled]="formulario.invalid || enviando()"
+      >
+        Registrarme
+      </button>
+      <p class="text-center small mt-3 mb-0">¿Ya tienes cuenta? <a routerLink="/login">Entra</a></p>
+    </form>
+  </div>
+</div>

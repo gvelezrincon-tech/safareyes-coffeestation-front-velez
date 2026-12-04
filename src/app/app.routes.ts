@@ -79,19 +79,24 @@ export const routes: Routes = [
       },
       {
         path: 'productos',
-        loadComponent: () => import('./pages/gestion-carta/gestion-carta').then((m) => m.GestionCarta),
+        loadComponent: () =>
+          import('./pages/gestion-carta/gestion-carta').then((m) => m.GestionCarta),
         title: 'Gestión de la carta · CoffeeStation',
       },
       {
         path: 'productos/nuevo',
         loadComponent: () =>
-          import('./pages/formulario-producto/formulario-producto').then((m) => m.FormularioProducto),
+          import('./pages/formulario-producto/formulario-producto').then(
+            (m) => m.FormularioProducto,
+          ),
         title: 'Nuevo producto · CoffeeStation',
       },
       {
         path: 'productos/:id/editar',
         loadComponent: () =>
-          import('./pages/formulario-producto/formulario-producto').then((m) => m.FormularioProducto),
+          import('./pages/formulario-producto/formulario-producto').then(
+            (m) => m.FormularioProducto,
+          ),
         title: 'Editar producto · CoffeeStation',
       },
       {

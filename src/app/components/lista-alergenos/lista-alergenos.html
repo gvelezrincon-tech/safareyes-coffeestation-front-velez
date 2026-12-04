@@ -1,0 +1,7 @@
+@for (alergeno of alergenos(); track alergeno) {
+  <span class="badge rounded-pill text-bg-warning me-1 mb-1">
+    <i class="bi bi-exclamation-triangle"></i> {{ alergeno }}
+  </span>
+} @empty {
+  <span class="badge rounded-pill text-bg-success">Sin alérgenos</span>
+}

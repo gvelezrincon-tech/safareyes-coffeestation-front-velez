@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
+import { Cabecera } from './components/cabecera/cabecera';
 
+/** Componente raíz: la cabecera con el menú y, debajo, la página de la ruta actual. */
 @Component({
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, Cabecera],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

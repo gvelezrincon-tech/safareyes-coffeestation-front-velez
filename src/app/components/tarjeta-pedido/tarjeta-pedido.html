@@ -1,0 +1,33 @@
+<div class="card shadow-sm mb-3">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span class="fs-4 fw-bold">#{{ pedido().numeroTurno }}</span>
+    <small class="text-secondary">
+      {{ formatearHora(pedido().fechaHora) }} · {{ formatearEspera(pedido().minutosDesde()) }}
+    </small>
+  </div>
+  <ul class="list-group list-group-flush">
+    @for (linea of pedido().lineas; track linea.productoId) {
+      <li class="list-group-item d-flex justify-content-between">
+        <span
+          ><strong>{{ linea.cantidad }}×</strong> {{ linea.producto }}</span
+        >
+      </li>
+    }
+  </ul>
+  <div class="card-body py-2 d-flex justify-content-between align-items-center">
+    <small class="text-secondary">{{ pedido().cliente ?? 'Pedido de barra' }}</small>
+    <strong>{{ formatearPrecio(pedido().total) }}</strong>
+  </div>
+  <div class="card-footer d-flex gap-2">
+    @if (pedido().siguienteEstado) {
+      <button class="btn btn-cafe btn-sm flex-grow-1" (click)="avanzar.emit(pedido())">
+        {{ textoAvanzar() }}
+      </button>
+    }
+    @if (pedido().cancelable) {
+      <button class="btn btn-outline-danger btn-sm" (click)="cancelar.emit(pedido())">
+        Cancelar
+      </button>
+    }
+  </div>
+</div>

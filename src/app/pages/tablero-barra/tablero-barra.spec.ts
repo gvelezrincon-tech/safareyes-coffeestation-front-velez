@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TableroBarra } from './tablero-barra';
 
 describe('TableroBarra', () => {
@@ -8,6 +9,7 @@ describe('TableroBarra', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TableroBarra],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TableroBarra);

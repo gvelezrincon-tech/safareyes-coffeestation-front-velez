@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales de CoffeeStation. Bootstrap se carga desde angular.json. */
+
+:root {
+  --cs-cafe: #6f4e37; /* color principal de la marca */
+  --cs-crema: #f7f1e8; /* fondo suave */
+}
+
+body {
+  background-color: var(--cs-crema);
+}
+
+/* Botón y texto con el color de la marca (complementan a los de Bootstrap) */
+.btn-cafe {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--cs-cafe);
+  --bs-btn-border-color: var(--cs-cafe);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #5a3e2b;
+  --bs-btn-hover-border-color: #5a3e2b;
+  --bs-btn-active-bg: #4a3223;
+  --bs-btn-disabled-bg: var(--cs-cafe);
+  --bs-btn-disabled-border-color: var(--cs-cafe);
+}
+
+.text-cafe {
+  color: var(--cs-cafe);
+}

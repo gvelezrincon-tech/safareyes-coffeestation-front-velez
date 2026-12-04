@@ -1,1 +1,58 @@
-<p>Seguimiento del pedido funciona oleee!</p>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/mis-pedidos">Mis pedidos</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Pedido {{ id }}</li>
+  </ol>
+</nav>
+
+@if (cargando()) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-secondary" role="status"></div>
+  </div>
+} @else if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+} @else {
+  @if (pedido(); as p) {
+    <div class="card shadow-sm text-center mb-4">
+      <div class="card-body">
+        <div class="text-secondary">Tu número de turno</div>
+        <div class="display-1 fw-bold text-cafe">{{ p.numeroTurno }}</div>
+        <app-estado-pedido [estado]="p.estado" />
+        <div class="small text-secondary mt-2">{{ formatearFechaHora(p.fechaHora) }}</div>
+      </div>
+    </div>
+
+    @if (p.estado !== 'CANCELADO') {
+      <ol class="list-group list-group-horizontal-md mb-4">
+        @for (paso of pasos; track paso) {
+          <li
+            class="list-group-item flex-fill text-center"
+            [class.list-group-item-success]="pasoAlcanzado(paso)"
+          >
+            {{ textoEstado(paso) }}
+          </li>
+        }
+      </ol>
+    }
+
+    <ul class="list-group shadow-sm mb-3">
+      @for (linea of p.lineas; track linea.productoId) {
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ linea.cantidad }} × {{ linea.producto }}</span>
+          <span>{{ formatearPrecio(linea.importe) }}</span>
+        </li>
+      }
+      <li class="list-group-item d-flex justify-content-between fw-bold">
+        <span>Total</span><span>{{ formatearPrecio(p.total) }}</span>
+      </li>
+    </ul>
+
+    @if (p.cancelable) {
+      <button class="btn btn-outline-danger" (click)="cancelar()">Cancelar pedido</button>
+    }
+  } @else {
+    <div class="alert alert-secondary">
+      Aquí aparecerá el seguimiento del pedido {{ id }} cuando se conecte con la API.
+    </div>
+  }
+}

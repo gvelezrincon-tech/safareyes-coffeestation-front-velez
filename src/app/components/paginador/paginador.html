@@ -1,0 +1,17 @@
+@if (totalPaginas() > 1) {
+  <nav aria-label="Paginación">
+    <ul class="pagination justify-content-center mb-0">
+      <li class="page-item" [class.disabled]="numero() === 0">
+        <button class="page-link" (click)="ir(numero() - 1)" aria-label="Anterior">&laquo;</button>
+      </li>
+      @for (p of paginas(); track p) {
+        <li class="page-item" [class.active]="p === numero()">
+          <button class="page-link" (click)="ir(p)">{{ p + 1 }}</button>
+        </li>
+      }
+      <li class="page-item" [class.disabled]="numero() >= totalPaginas() - 1">
+        <button class="page-link" (click)="ir(numero() + 1)" aria-label="Siguiente">&raquo;</button>
+      </li>
+    </ul>
+  </nav>
+}

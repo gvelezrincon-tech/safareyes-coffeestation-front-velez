@@ -1,1 +1,187 @@
-<p>Gestión de cupones funciona oleee!</p>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/admin">Administración</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Cupones</li>
+  </ol>
+</nav>
+
+<h1 class="h3 mb-3"><i class="bi bi-ticket-perforated text-cafe"></i> Cupones</h1>
+
+<div class="row g-4">
+  <!-- Alta de cupón -->
+  <div class="col-lg-7">
+    <form class="card card-body shadow-sm" #formulario="ngForm" (ngSubmit)="crear()">
+      <h2 class="h5">Nuevo cupón</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="codigo" class="form-label">Código *</label>
+          <input
+            id="codigo"
+            name="codigo"
+            class="form-control text-uppercase"
+            required
+            minlength="4"
+            maxlength="20"
+            placeholder="CAFE-10"
+            [(ngModel)]="datos.codigo"
+            [class.is-invalid]="erroresCampos()['codigo']"
+          />
+          <div class="invalid-feedback">{{ erroresCampos()['codigo'] }}</div>
+        </div>
+        <div class="col-md-3">
+          <label for="tipo" class="form-label">Tipo *</label>
+          <select id="tipo" name="tipo" class="form-select" [(ngModel)]="datos.tipo">
+            <option value="PORCENTAJE">Porcentaje</option>
+            <option value="IMPORTE_FIJO">Importe fijo</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label for="valor" class="form-label">Valor *</label>
+          <div class="input-group">
+            <input
+              id="valor"
+              name="valor"
+              type="number"
+              min="0.01"
+              step="0.01"
+              class="form-control"
+              required
+              [(ngModel)]="datos.valor"
+            />
+            <span class="input-group-text">{{ datos.tipo === 'PORCENTAJE' ? '%' : '€' }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="inicio" class="form-label">Válido desde *</label>
+          <input
+            id="inicio"
+            name="inicio"
+            type="datetime-local"
+            class="form-control"
+            required
+            [(ngModel)]="datos.fechaInicio"
+          />
+        </div>
+        <div class="col-md-6">
+          <label for="fin" class="form-label">Válido hasta *</label>
+          <input
+            id="fin"
+            name="fin"
+            type="datetime-local"
+            class="form-control"
+            required
+            [(ngModel)]="datos.fechaFin"
+          />
+        </div>
+        <div class="col-md-4">
+          <label for="usos" class="form-label">Usos máximos *</label>
+          <input
+            id="usos"
+            name="usos"
+            type="number"
+            min="1"
+            class="form-control"
+            required
+            [(ngModel)]="datos.maxUsos"
+          />
+        </div>
+        <div class="col-md-4">
+          <label for="minimo" class="form-label">Importe mínimo</label>
+          <input
+            id="minimo"
+            name="minimo"
+            type="number"
+            min="0"
+            step="0.01"
+            class="form-control"
+            [(ngModel)]="datos.importeMinimo"
+          />
+        </div>
+        <div class="col-md-4">
+          <label for="cliente" class="form-label"
+            >Id de cliente <small class="text-secondary">(personal)</small></label
+          >
+          <input
+            id="cliente"
+            name="cliente"
+            type="number"
+            min="1"
+            class="form-control"
+            [(ngModel)]="datos.clienteId"
+          />
+        </div>
+      </div>
+
+      @if (error()) {
+        <div class="alert alert-danger mt-3 mb-0">{{ error() }}</div>
+      }
+      <button
+        type="submit"
+        class="btn btn-cafe mt-3 align-self-start"
+        [disabled]="formulario.invalid || guardando()"
+      >
+        Crear cupón
+      </button>
+    </form>
+  </div>
+
+  <!-- Comprobador de códigos -->
+  <div class="col-lg-5">
+    <form class="card card-body shadow-sm mb-4" (ngSubmit)="comprobar()">
+      <h2 class="h5">Comprobar un código</h2>
+      <div class="row g-2">
+        <div class="col-7">
+          <input
+            name="codigoPrueba"
+            class="form-control text-uppercase"
+            placeholder="Código"
+            [(ngModel)]="codigoPrueba"
+            aria-label="Código"
+          />
+        </div>
+        <div class="col-5">
+          <div class="input-group">
+            <input
+              name="subtotalPrueba"
+              type="number"
+              min="0"
+              step="0.01"
+              class="form-control"
+              [(ngModel)]="subtotalPrueba"
+              aria-label="Subtotal"
+            />
+            <span class="input-group-text">€</span>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-outline-secondary mt-2 align-self-start">
+        Comprobar
+      </button>
+      @if (resultado(); as r) {
+        <div
+          class="alert mt-3 mb-0"
+          [class.alert-success]="r.valido"
+          [class.alert-danger]="!r.valido"
+        >
+          {{ r.mensaje }}
+          @if (r.valido) {
+            · Descuento: {{ r.descuento }} €
+          }
+        </div>
+      }
+    </form>
+
+    <div class="card shadow-sm">
+      <div class="card-header fw-semibold">Creados en esta sesión</div>
+      <ul class="list-group list-group-flush">
+        @for (cupon of creados(); track cupon.id) {
+          <li class="list-group-item d-flex justify-content-between">
+            <span class="fw-semibold">{{ cupon.codigo }}</span><span>{{ cupon.descripcion }}</span>
+          </li>
+        } @empty {
+          <li class="list-group-item text-secondary small">Todavía no has creado ningún cupón.</li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>

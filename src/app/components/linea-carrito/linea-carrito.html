@@ -1,0 +1,28 @@
+<li class="list-group-item d-flex align-items-center gap-3">
+  <div class="flex-grow-1">
+    <div class="fw-semibold">{{ linea().producto.nombre }}</div>
+    <small class="text-secondary">{{ formatearPrecio(linea().producto.precio) }} / unidad</small>
+  </div>
+
+  <div class="btn-group btn-group-sm" role="group" aria-label="Cantidad">
+    <button class="btn btn-outline-secondary" (click)="cambiarCantidad.emit(linea().cantidad - 1)">
+      <i class="bi bi-dash"></i>
+    </button>
+    <span class="btn btn-outline-secondary disabled">{{ linea().cantidad }}</span>
+    <button
+      class="btn btn-outline-secondary"
+      [disabled]="linea().cantidad >= maximo"
+      (click)="cambiarCantidad.emit(linea().cantidad + 1)"
+    >
+      <i class="bi bi-plus"></i>
+    </button>
+  </div>
+
+  <span class="fw-bold" style="min-width: 5rem; text-align: right">{{
+    formatearPrecio(linea().importe)
+  }}</span>
+
+  <button class="btn btn-link text-danger p-0" (click)="quitar.emit()" aria-label="Quitar">
+    <i class="bi bi-trash"></i>
+  </button>
+</li>

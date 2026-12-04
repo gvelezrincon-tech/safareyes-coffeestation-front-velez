@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { AccesoDenegado } from './acceso-denegado';
 
 describe('AccesoDenegado', () => {
@@ -8,6 +9,7 @@ describe('AccesoDenegado', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AccesoDenegado],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AccesoDenegado);

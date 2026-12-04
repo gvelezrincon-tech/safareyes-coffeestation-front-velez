@@ -1,0 +1,77 @@
+<form class="card card-body shadow-sm mb-4" (ngSubmit)="filtrar()">
+  <div class="row g-3 align-items-end">
+    <div class="col-12 col-md-4 col-lg-3">
+      <label for="texto" class="form-label">Buscar</label>
+      <input
+        id="texto"
+        name="texto"
+        class="form-control"
+        placeholder="Café, cruasán…"
+        [(ngModel)]="texto"
+      />
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="categoria" class="form-label">Categoría</label>
+      <select id="categoria" name="categoria" class="form-select" [(ngModel)]="categoriaId">
+        <option [ngValue]="null">Todas</option>
+        @for (c of categorias(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="precioMax" class="form-label">Precio máximo</label>
+      <div class="input-group">
+        <input
+          id="precioMax"
+          name="precioMax"
+          type="number"
+          min="0"
+          step="0.5"
+          class="form-control"
+          [(ngModel)]="precioMax"
+        />
+        <span class="input-group-text">€</span>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="alergeno" class="form-label">Sin alérgeno</label>
+      <select id="alergeno" name="alergeno" class="form-select" [(ngModel)]="sinAlergenoId">
+        <option [ngValue]="null">Cualquiera</option>
+        @for (a of alergenos(); track a.id) {
+          <option [ngValue]="a.id">{{ a.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-auto">
+      <div class="form-check mb-2">
+        <input
+          id="disponibles"
+          name="disponibles"
+          type="checkbox"
+          class="form-check-input"
+          [(ngModel)]="soloDisponibles"
+        />
+        <label for="disponibles" class="form-check-label">Disponibles</label>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4 col-lg d-flex gap-2">
+      <button type="submit" class="btn btn-cafe flex-grow-1">
+        <i class="bi bi-funnel"></i> Filtrar
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        (click)="limpiar()"
+        aria-label="Limpiar filtros"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+  </div>
+</form>

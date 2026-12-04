@@ -1,1 +1,151 @@
-<p>Informes de ventas funciona oleee!</p>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/admin">Administración</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Informes</li>
+  </ol>
+</nav>
+
+<h1 class="h3 mb-1"><i class="bi bi-graph-up text-cafe"></i> Informes de ventas</h1>
+<p class="text-secondary small mb-3">Solo se cuentan los pedidos entregados.</p>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<!-- Ventas del día -->
+<section class="card shadow-sm mb-4">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="h5 mb-0">Ventas del día</h2>
+    <form class="d-flex gap-2" (ngSubmit)="consultarVentas()">
+      <input
+        name="fecha"
+        type="date"
+        class="form-control form-control-sm"
+        [(ngModel)]="fecha"
+        aria-label="Fecha"
+      />
+      <button class="btn btn-cafe btn-sm" type="submit">Ver</button>
+    </form>
+  </div>
+  <div class="card-body">
+    @if (ventas(); as v) {
+      <div class="row row-cols-2 row-cols-md-5 g-3 text-center mb-3">
+        <div class="col">
+          <div class="border rounded p-2">
+            <div class="small text-secondary">Pedidos</div>
+            <div class="fs-4 fw-bold">{{ v.numeroPedidos }}</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="border rounded p-2">
+            <div class="small text-secondary">Total</div>
+            <div class="fs-4 fw-bold">{{ formatearPrecio(v.total) }}</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="border rounded p-2">
+            <div class="small text-secondary">Base</div>
+            <div class="fs-5">{{ formatearPrecio(v.base) }}</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="border rounded p-2">
+            <div class="small text-secondary">IVA</div>
+            <div class="fs-5">{{ formatearPrecio(v.iva) }}</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="border rounded p-2">
+            <div class="small text-secondary">Ticket medio</div>
+            <div class="fs-5">{{ formatearPrecio(v.ticketMedio) }}</div>
+          </div>
+        </div>
+      </div>
+      <table class="table table-sm mb-0">
+        <thead>
+          <tr>
+            <th>Franja</th>
+            <th>Pedidos</th>
+            <th class="text-end">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (h of v.porHora; track h.hora) {
+            <tr [class.table-warning]="h === v.horaPunta">
+              <td>{{ h.franja }}</td>
+              <td>{{ h.pedidos }}</td>
+              <td class="text-end">{{ formatearPrecio(h.total) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <app-estado-vacio icono="calendar3" mensaje="Elige un día para ver sus ventas." />
+    }
+  </div>
+</section>
+
+<!-- Ranking de productos -->
+<section class="card shadow-sm">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="h5 mb-0">Productos más vendidos</h2>
+    <form class="d-flex flex-wrap gap-2" (ngSubmit)="consultarRanking()">
+      <input
+        name="desde"
+        type="date"
+        class="form-control form-control-sm w-auto"
+        [(ngModel)]="desde"
+        aria-label="Desde"
+      />
+      <input
+        name="hasta"
+        type="date"
+        class="form-control form-control-sm w-auto"
+        [(ngModel)]="hasta"
+        aria-label="Hasta"
+      />
+      <input
+        name="limite"
+        type="number"
+        min="1"
+        max="50"
+        class="form-control form-control-sm"
+        style="width: 5rem"
+        [(ngModel)]="limite"
+        aria-label="Número de productos"
+      />
+      <button class="btn btn-cafe btn-sm" type="submit">Ver</button>
+    </form>
+  </div>
+  <div class="card-body">
+    @if (ranking().length === 0) {
+      <app-estado-vacio icono="trophy" mensaje="Elige un periodo para ver el ranking." />
+    } @else {
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Producto</th>
+            <th>Unidades</th>
+            <th class="text-end">Importe</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of ranking(); track p.productoId) {
+            <tr>
+              <td>
+                @if (p.enPodio) {
+                  <i class="bi bi-trophy-fill text-warning"></i>
+                }
+                {{ p.posicion }}
+              </td>
+              <td>{{ p.producto }}</td>
+              <td>{{ p.unidadesVendidas }}</td>
+              <td class="text-end">{{ formatearPrecio(p.importe) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</section>

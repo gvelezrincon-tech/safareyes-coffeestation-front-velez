@@ -1,1 +1,59 @@
-<p>Detalle de producto funciona oleee!</p>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/carta">Carta</a></li>
+    <li class="breadcrumb-item active" aria-current="page">
+      {{ producto()?.nombre ?? 'Producto ' + id }}
+    </li>
+  </ol>
+</nav>
+
+@if (cargando()) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-secondary" role="status"></div>
+  </div>
+} @else if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+} @else {
+  @if (producto(); as p) {
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <small class="text-secondary">{{ p.categoria }}</small>
+            <h1 class="h3">{{ p.nombre }}</h1>
+          </div>
+          <span class="fs-3 fw-bold text-cafe">{{ p.precioFormateado }}</span>
+        </div>
+        <p>{{ p.descripcion }}</p>
+
+        <h2 class="h6 mt-4">Alérgenos</h2>
+        <app-lista-alergenos [alergenos]="p.alergenos" />
+
+        <div class="d-flex align-items-center gap-2 mt-4">
+          @if (p.agotado) {
+            <span class="badge text-bg-danger fs-6">Agotado ahora mismo</span>
+          } @else {
+            <input
+              type="number"
+              min="1"
+              max="20"
+              class="form-control"
+              style="width: 6rem"
+              [value]="cantidad()"
+              (input)="cantidad.set($any($event.target).valueAsNumber)"
+              aria-label="Cantidad"
+            />
+            <button class="btn btn-cafe" (click)="anadirAlCarrito()">
+              <i class="bi bi-cart-plus"></i> Añadir al carrito
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-secondary">
+      Aquí aparecerá el producto {{ id }} cuando se conecte con la API.
+      <a routerLink="/carta" class="alert-link">Volver a la carta</a>
+    </div>
+  }
+}
