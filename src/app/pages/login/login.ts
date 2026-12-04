@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Logo } from '../../components/logo/logo';
 import { LoginRequest } from '../../models/dto/auth-dto';
 
 /** Inicio de sesión (POST /auth/login). Se conecta con AuthService en la semana del login. */
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, Logo],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',

@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { ArteProducto } from '../../components/arte-producto/arte-producto';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { Paginador } from '../../components/paginador/paginador';
 import { Producto } from '../../models/producto';
@@ -8,7 +10,7 @@ import { formatearPrecio } from '../../utils/precios';
 
 /** Gestión de la carta: listado de productos con acceso a editar y dar de baja (endpoints 1 y 6). */
 @Component({
-  imports: [FormsModule, RouterLink, EstadoVacio, Paginador],
+  imports: [FormsModule, RouterLink, ArteProducto, CabeceraPagina, EstadoVacio, Paginador],
   selector: 'app-gestion-carta',
   styleUrl: './gestion-carta.scss',
   templateUrl: './gestion-carta.html',

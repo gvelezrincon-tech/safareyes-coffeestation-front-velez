@@ -1,0 +1,60 @@
+.arte {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+
+  app-arte-producto {
+    display: block;
+    height: 100%;
+  }
+}
+
+.agotado {
+  position: absolute;
+  inset: auto 1.5rem 1.5rem auto;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: #e8767f26;
+  border: 1px solid #e8767f66;
+  color: var(--cs-rose);
+  font-size: 0.875rem;
+}
+
+.titulo {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  line-height: 1;
+}
+
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid #f1ead826;
+  background: #0e1a1499;
+
+  button {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: none;
+    background: #f1ead80f;
+    color: var(--cs-cream);
+
+    &:hover:not(:disabled) {
+      background: #f2a54133;
+      color: var(--cs-amber);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+    }
+  }
+
+  span {
+    min-width: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+  }
+}

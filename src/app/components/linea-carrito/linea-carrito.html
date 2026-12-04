@@ -1,28 +1,35 @@
-<li class="list-group-item d-flex align-items-center gap-3">
-  <div class="flex-grow-1">
-    <div class="fw-semibold">{{ linea().producto.nombre }}</div>
-    <small class="text-secondary">{{ formatearPrecio(linea().producto.precio) }} / unidad</small>
+<div class="glass p-3 d-flex align-items-center gap-3">
+  <app-arte-producto
+    class="miniatura"
+    [id]="linea().producto.id"
+    [categoria]="linea().producto.categoria"
+  />
+
+  <div class="flex-grow-1 min-w-0">
+    <h3 class="fs-4 lh-sm mb-0 text-truncate">{{ linea().producto.nombre }}</h3>
+    <div class="small text-suave">{{ formatearPrecio(linea().producto.precio) }} / ud.</div>
   </div>
 
-  <div class="btn-group btn-group-sm" role="group" aria-label="Cantidad">
-    <button class="btn btn-outline-secondary" (click)="cambiarCantidad.emit(linea().cantidad - 1)">
+  <div class="cantidad" role="group" aria-label="Cantidad">
+    <button type="button" (click)="cambiarCantidad.emit(linea().cantidad - 1)" aria-label="Menos">
       <i class="bi bi-dash"></i>
     </button>
-    <span class="btn btn-outline-secondary disabled">{{ linea().cantidad }}</span>
+    <span>{{ linea().cantidad }}</span>
     <button
-      class="btn btn-outline-secondary"
+      type="button"
       [disabled]="linea().cantidad >= maximo"
       (click)="cambiarCantidad.emit(linea().cantidad + 1)"
+      aria-label="Más"
     >
       <i class="bi bi-plus"></i>
     </button>
   </div>
 
-  <span class="fw-bold" style="min-width: 5rem; text-align: right">{{
+  <span class="text-amber fw-semibold text-end" style="min-width: 5rem">{{
     formatearPrecio(linea().importe)
   }}</span>
 
-  <button class="btn btn-link text-danger p-0" (click)="quitar.emit()" aria-label="Quitar">
+  <button class="btn btn-link p-2" (click)="quitar.emit()" aria-label="Quitar">
     <i class="bi bi-trash"></i>
   </button>
-</li>
+</div>

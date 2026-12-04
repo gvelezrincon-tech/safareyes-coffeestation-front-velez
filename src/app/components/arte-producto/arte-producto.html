@@ -1,0 +1,82 @@
+<div class="arte" [style.background]="fondo()">
+  <svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient [attr.id]="gradiente()" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" [attr.stop-color]="color()" stop-opacity=".95" />
+        <stop offset="1" stop-color="#c9824a" stop-opacity=".9" />
+      </linearGradient>
+    </defs>
+    <g [attr.transform]="giro()">
+      <ellipse cx="100" cy="132" rx="60" ry="8" fill="#000" opacity=".4" />
+      @switch (dibujo()) {
+        @case ('taza') {
+          <path
+            d="M58 70h84l-8 50a14 14 0 01-14 12H80a14 14 0 01-14-12z"
+            [attr.fill]="'url(#' + gradiente() + ')'"
+          />
+          <path d="M142 80c18-2 20 24 0 28" [attr.stroke]="color()" stroke-width="6" fill="none" />
+          <ellipse cx="100" cy="70" rx="42" ry="7" fill="#3a2010" />
+          <path
+            d="M85 60c-6-10 6-14 0-24M105 58c-6-10 6-14 0-26"
+            [attr.stroke]="color()"
+            stroke-opacity=".5"
+            stroke-width="2.5"
+            fill="none"
+            stroke-linecap="round"
+          />
+        }
+        @case ('te') {
+          <path
+            d="M62 70h76l-6 50a14 14 0 01-14 12H82a14 14 0 01-14-12z"
+            [attr.fill]="'url(#' + gradiente() + ')'"
+            fill-opacity=".75"
+          />
+          <ellipse cx="100" cy="70" rx="38" ry="6" [attr.fill]="color()" fill-opacity=".5" />
+          <path d="M100 60c10-14 24-14 30-8-8 8-20 12-30 8z" fill="#6bd68a" />
+        }
+        @case ('vaso') {
+          <path
+            d="M72 40h56l-7 90H79z"
+            [attr.fill]="color()"
+            fill-opacity=".22"
+            [attr.stroke]="color()"
+            stroke-width="2"
+          />
+          <path d="M76 78h48l-4 52H80z" [attr.fill]="'url(#' + gradiente() + ')'" />
+          <rect
+            x="88"
+            y="22"
+            width="5"
+            height="60"
+            rx="2.5"
+            fill="#6bd68a"
+            transform="rotate(12 90 50)"
+          />
+        }
+        @case ('bolleria') {
+          <path
+            d="M45 110c0-40 30-60 55-60s55 20 55 60c-20 14-90 14-110 0z"
+            [attr.fill]="'url(#' + gradiente() + ')'"
+          />
+          <path
+            d="M70 62l10 56M100 52v68M130 62l-10 56"
+            stroke="#3a2010"
+            stroke-opacity=".4"
+            stroke-width="2.5"
+          />
+        }
+        @default {
+          <path
+            d="M45 88h110c0 30-22 46-55 46s-55-16-55-46z"
+            [attr.fill]="'url(#' + gradiente() + ')'"
+          />
+          <ellipse cx="100" cy="88" rx="55" ry="9" fill="#f1ead8" fill-opacity=".85" />
+          <circle cx="84" cy="84" r="6" fill="#e8767f" />
+          <circle cx="108" cy="82" r="5" fill="#6bd68a" />
+          <circle cx="124" cy="86" r="4" fill="#f2a541" />
+        }
+      }
+    </g>
+  </svg>
+  <app-hoja class="hoja sway" />
+</div>

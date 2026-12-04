@@ -1,0 +1,13 @@
+<svg viewBox="0 0 120 220" fill="none" class="d-block w-100 h-100">
+  <path d="M60 215C58 150 62 90 60 10" stroke="#6bd68a" stroke-opacity=".5" stroke-width="1.5" />
+  @for (y of hojas; track y; let i = $index) {
+    <path
+      [attr.d]="camino(y, i)"
+      fill="#6bd68a"
+      [attr.fill-opacity]="0.07 + (i % 3) * 0.04"
+      stroke="#6bd68a"
+      stroke-opacity=".45"
+      stroke-width="1"
+    />
+  }
+</svg>

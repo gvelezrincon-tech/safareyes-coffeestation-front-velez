@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+.linea {
+  flex: 1;
+  height: 1px;
+}
+
+.izquierda {
+  background: linear-gradient(to right, transparent, #d9b36a);
+}
+
+.derecha {
+  background: linear-gradient(to left, transparent, #d9b36a);
+}

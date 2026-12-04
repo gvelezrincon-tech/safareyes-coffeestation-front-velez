@@ -1,58 +1,63 @@
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a routerLink="/mis-pedidos">Mis pedidos</a></li>
-    <li class="breadcrumb-item active" aria-current="page">Pedido {{ id }}</li>
-  </ol>
-</nav>
+<a routerLink="/mis-pedidos" class="btn btn-link px-0 mb-4"
+  ><i class="bi bi-arrow-left"></i> Mis pedidos</a
+>
 
 @if (cargando()) {
   <div class="text-center py-5">
-    <div class="spinner-border text-secondary" role="status"></div>
+    <div class="spinner-border" role="status"></div>
   </div>
 } @else if (error()) {
   <div class="alert alert-danger">{{ error() }}</div>
 } @else {
   @if (pedido(); as p) {
-    <div class="card shadow-sm text-center mb-4">
-      <div class="card-body">
-        <div class="text-secondary">Tu número de turno</div>
-        <div class="display-1 fw-bold text-cafe">{{ p.numeroTurno }}</div>
-        <app-estado-pedido [estado]="p.estado" />
-        <div class="small text-secondary mt-2">{{ formatearFechaHora(p.fechaHora) }}</div>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <section class="glass p-5 text-center h-100">
+          <span class="etiqueta text-teal">Tu número de turno</span>
+          <div class="serif turno my-2">{{ p.numeroTurno }}</div>
+          <app-estado-pedido [estado]="p.estado" [grande]="true" />
+          <div class="small text-suave mt-3">{{ formatearFechaHora(p.fechaHora) }}</div>
+
+          @if (p.estado !== 'CANCELADO') {
+            <ol class="pasos list-unstyled mt-5 mb-0">
+              @for (paso of pasos; track paso) {
+                <li [class.hecho]="pasoAlcanzado(paso)">
+                  <span class="punto"><i class="bi bi-check-lg"></i></span>
+                  <small>{{ textoEstado(paso) }}</small>
+                </li>
+              }
+            </ol>
+          }
+        </section>
+      </div>
+
+      <div class="col-lg-5">
+        <section class="glass p-4">
+          <h2 class="h3 mb-3">Tu pedido</h2>
+          @for (linea of p.lineas; track linea.productoId) {
+            <div class="d-flex justify-content-between py-2 linea">
+              <span
+                ><span class="text-brass">{{ linea.cantidad }} ×</span> {{ linea.producto }}</span
+              >
+              <span>{{ formatearPrecio(linea.importe) }}</span>
+            </div>
+          }
+          <div class="d-flex justify-content-between align-items-baseline pt-3 mt-2 total">
+            <span>Total</span>
+            <span class="serif fs-2 text-amber">{{ formatearPrecio(p.total) }}</span>
+          </div>
+          @if (p.cancelable) {
+            <button class="btn btn-outline-danger w-100 mt-4" (click)="cancelar()">
+              Cancelar pedido
+            </button>
+          }
+        </section>
       </div>
     </div>
-
-    @if (p.estado !== 'CANCELADO') {
-      <ol class="list-group list-group-horizontal-md mb-4">
-        @for (paso of pasos; track paso) {
-          <li
-            class="list-group-item flex-fill text-center"
-            [class.list-group-item-success]="pasoAlcanzado(paso)"
-          >
-            {{ textoEstado(paso) }}
-          </li>
-        }
-      </ol>
-    }
-
-    <ul class="list-group shadow-sm mb-3">
-      @for (linea of p.lineas; track linea.productoId) {
-        <li class="list-group-item d-flex justify-content-between">
-          <span>{{ linea.cantidad }} × {{ linea.producto }}</span>
-          <span>{{ formatearPrecio(linea.importe) }}</span>
-        </li>
-      }
-      <li class="list-group-item d-flex justify-content-between fw-bold">
-        <span>Total</span><span>{{ formatearPrecio(p.total) }}</span>
-      </li>
-    </ul>
-
-    @if (p.cancelable) {
-      <button class="btn btn-outline-danger" (click)="cancelar()">Cancelar pedido</button>
-    }
   } @else {
-    <div class="alert alert-secondary">
-      Aquí aparecerá el seguimiento del pedido {{ id }} cuando se conecte con la API.
-    </div>
+    <app-estado-vacio
+      mensaje="Pedido {{ id }}"
+      pista="Aquí aparecerá el seguimiento del pedido cuando se conecte con la API."
+    />
   }
 }

@@ -1,31 +1,43 @@
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-  <h1 class="h3 mb-0"><i class="bi bi-book text-cafe"></i> Gestión de la carta</h1>
+<app-cabecera-pagina
+  antetitulo="Administración"
+  titulo="Gestión de la carta"
+  subtitulo="Da de alta, edita o retira productos de la carta."
+>
   <a class="btn btn-cafe" routerLink="/admin/productos/nuevo"
     ><i class="bi bi-plus-lg"></i> Nuevo producto</a
   >
-</div>
+</app-cabecera-pagina>
 
-<form class="input-group mb-3" style="max-width: 28rem" (ngSubmit)="buscar()">
-  <input name="texto" class="form-control" placeholder="Buscar por nombre" [(ngModel)]="texto" />
-  <button class="btn btn-outline-secondary" type="submit" aria-label="Buscar">
-    <i class="bi bi-search"></i>
-  </button>
+<form class="position-relative mb-4" style="max-width: 28rem" (ngSubmit)="buscar()">
+  <i class="bi bi-search lupa"></i>
+  <input
+    name="texto"
+    class="form-control ps-5"
+    placeholder="Buscar por nombre"
+    aria-label="Buscar"
+    [(ngModel)]="texto"
+  />
 </form>
 
 @if (cargando()) {
   <div class="text-center py-5">
-    <div class="spinner-border text-secondary" role="status"></div>
+    <div class="spinner-border" role="status"></div>
   </div>
 } @else if (error()) {
   <div class="alert alert-danger">{{ error() }}</div>
 } @else if (productos().length === 0) {
-  <app-estado-vacio icono="cup-straw" mensaje="No hay productos en la carta." />
+  <app-estado-vacio
+    mensaje="La carta está vacía"
+    pista="Crea el primer producto con el botón «Nuevo producto»."
+  >
+    <a class="btn btn-cafe" routerLink="/admin/productos/nuevo">Nuevo producto</a>
+  </app-estado-vacio>
 } @else {
-  <div class="table-responsive">
-    <table class="table table-hover align-middle bg-white shadow-sm">
+  <div class="glass p-2 table-responsive">
+    <table class="table table-hover align-middle mb-0">
       <thead>
         <tr>
-          <th>Nombre</th>
+          <th>Producto</th>
           <th>Categoría</th>
           <th>Precio</th>
           <th>Estado</th>
@@ -35,14 +47,27 @@
       <tbody>
         @for (producto of productos(); track producto.id) {
           <tr>
-            <td>{{ producto.nombre }}</td>
-            <td>{{ producto.categoria }}</td>
-            <td>{{ formatearPrecio(producto.precio) }}</td>
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <app-arte-producto
+                  class="miniatura"
+                  [id]="producto.id"
+                  [categoria]="producto.categoria"
+                />
+                {{ producto.nombre }}
+              </div>
+            </td>
+            <td class="text-suave">{{ producto.categoria }}</td>
+            <td class="text-amber">{{ formatearPrecio(producto.precio) }}</td>
             <td>
               @if (producto.disponible) {
-                <span class="badge text-bg-success">Disponible</span>
+                <span class="small text-bio"
+                  ><i class="bi bi-circle-fill me-1" style="font-size: 0.5rem"></i> Disponible</span
+                >
               } @else {
-                <span class="badge text-bg-danger">Agotado</span>
+                <span class="small text-rose"
+                  ><i class="bi bi-circle-fill me-1" style="font-size: 0.5rem"></i> Agotado</span
+                >
               }
             </td>
             <td class="text-end text-nowrap">

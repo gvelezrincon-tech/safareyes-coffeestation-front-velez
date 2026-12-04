@@ -1,0 +1,16 @@
+.icono {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2.5rem;
+  color: var(--cs-rose);
+  background: #e8767f1a;
+  border: 1px solid #e8767f4d;
+  box-shadow: 0 0 48px -12px var(--cs-rose);
+}
+
+.titulo {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}

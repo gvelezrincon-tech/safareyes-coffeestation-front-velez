@@ -1,59 +1,69 @@
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a routerLink="/carta">Carta</a></li>
-    <li class="breadcrumb-item active" aria-current="page">
-      {{ producto()?.nombre ?? 'Producto ' + id }}
-    </li>
-  </ol>
-</nav>
+<a routerLink="/carta" class="btn btn-link px-0 mb-4"
+  ><i class="bi bi-arrow-left"></i> Volver a la carta</a
+>
 
 @if (cargando()) {
   <div class="text-center py-5">
-    <div class="spinner-border text-secondary" role="status"></div>
+    <div class="spinner-border" role="status"></div>
   </div>
 } @else if (error()) {
   <div class="alert alert-danger">{{ error() }}</div>
 } @else {
   @if (producto(); as p) {
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-start">
-          <div>
-            <small class="text-secondary">{{ p.categoria }}</small>
-            <h1 class="h3">{{ p.nombre }}</h1>
-          </div>
-          <span class="fs-3 fw-bold text-cafe">{{ p.precioFormateado }}</span>
-        </div>
-        <p>{{ p.descripcion }}</p>
-
-        <h2 class="h6 mt-4">Alérgenos</h2>
-        <app-lista-alergenos [alergenos]="p.alergenos" />
-
-        <div class="d-flex align-items-center gap-2 mt-4">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6">
+        <div class="glass arte">
+          <app-arte-producto [id]="p.id" [categoria]="p.categoria" />
           @if (p.agotado) {
-            <span class="badge text-bg-danger fs-6">Agotado ahora mismo</span>
-          } @else {
-            <input
-              type="number"
-              min="1"
-              max="20"
-              class="form-control"
-              style="width: 6rem"
-              [value]="cantidad()"
-              (input)="cantidad.set($any($event.target).valueAsNumber)"
-              aria-label="Cantidad"
-            />
-            <button class="btn btn-cafe" (click)="anadirAlCarrito()">
-              <i class="bi bi-cart-plus"></i> Añadir al carrito
-            </button>
+            <span class="agotado">Agotado ahora mismo</span>
           }
         </div>
       </div>
+
+      <div class="col-lg-6">
+        <span class="etiqueta text-teal">{{ p.categoria }}</span>
+        <h1 class="titulo mt-2 mb-2">{{ p.nombre }}</h1>
+        <div class="serif display-6 text-amber">{{ p.precioFormateado }}</div>
+        <app-separador class="my-4" />
+        <p class="text-suave lh-lg">{{ p.descripcion }}</p>
+
+        <span class="etiqueta d-block mt-4 mb-2">Alérgenos</span>
+        <app-lista-alergenos [alergenos]="p.alergenos" [conNombre]="true" />
+
+        @if (!p.agotado) {
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-5">
+            <div class="cantidad">
+              <button
+                type="button"
+                aria-label="Quitar uno"
+                [disabled]="cantidad() <= 1"
+                (click)="cantidad.set(cantidad() - 1)"
+              >
+                <i class="bi bi-dash"></i>
+              </button>
+              <span>{{ cantidad() }}</span>
+              <button
+                type="button"
+                aria-label="Añadir uno"
+                [disabled]="cantidad() >= 20"
+                (click)="cantidad.set(cantidad() + 1)"
+              >
+                <i class="bi bi-plus"></i>
+              </button>
+            </div>
+            <button class="btn btn-cafe btn-lg" (click)="anadirAlCarrito()">
+              <i class="bi bi-bag-plus"></i> Añadir al carrito
+            </button>
+          </div>
+        }
+      </div>
     </div>
   } @else {
-    <div class="alert alert-secondary">
-      Aquí aparecerá el producto {{ id }} cuando se conecte con la API.
-      <a routerLink="/carta" class="alert-link">Volver a la carta</a>
-    </div>
+    <app-estado-vacio
+      mensaje="Producto {{ id }}"
+      pista="Aquí aparecerá el producto cuando se conecte con la API."
+    >
+      <a routerLink="/carta" class="btn btn-outline-secondary">Volver a la carta</a>
+    </app-estado-vacio>
   }
 }

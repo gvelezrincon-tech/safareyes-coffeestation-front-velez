@@ -1,21 +1,18 @@
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a routerLink="/admin">Administración</a></li>
-    <li class="breadcrumb-item"><a routerLink="/admin/productos">Carta</a></li>
-    <li class="breadcrumb-item active" aria-current="page">
-      {{ esEdicion ? 'Editar producto ' + id : 'Nuevo producto' }}
-    </li>
-  </ol>
-</nav>
-
-<h1 class="h3 mb-3">{{ esEdicion ? 'Editar producto' : 'Nuevo producto' }}</h1>
-
-<form
-  class="card card-body shadow-sm"
-  style="max-width: 48rem"
-  #formulario="ngForm"
-  (ngSubmit)="guardar()"
+<a routerLink="/admin/productos" class="btn btn-link px-0 mb-3"
+  ><i class="bi bi-arrow-left"></i> Gestión de la carta</a
 >
+
+<app-cabecera-pagina
+  antetitulo="Administración"
+  [titulo]="esEdicion ? 'Editar producto' : 'Nuevo producto'"
+  [subtitulo]="
+    esEdicion
+      ? 'Cambia los datos del producto ' + id + '.'
+      : 'Rellena los datos del nuevo producto de la carta.'
+  "
+/>
+
+<form class="glass p-4 p-md-5" style="max-width: 48rem" #formulario="ngForm" (ngSubmit)="guardar()">
   <div class="row g-3">
     <div class="col-md-8">
       <label for="nombre" class="form-label">Nombre *</label>
@@ -92,7 +89,7 @@
           <label class="form-check-label" [for]="'alergeno-' + a.id">{{ a.nombre }}</label>
         </div>
       } @empty {
-        <small class="text-secondary">La lista de alérgenos se cargará de la API.</small>
+        <small class="text-suave">La lista de alérgenos se cargará de la API.</small>
       }
     </div>
   </div>

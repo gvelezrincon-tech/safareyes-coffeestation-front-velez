@@ -1,77 +1,106 @@
-<form class="card card-body shadow-sm mb-4" (ngSubmit)="filtrar()">
-  <div class="row g-3 align-items-end">
-    <div class="col-12 col-md-4 col-lg-3">
-      <label for="texto" class="form-label">Buscar</label>
+<form class="glass p-3 p-md-4 mb-4" (ngSubmit)="filtrar()">
+  <div class="d-flex gap-2">
+    <div class="position-relative flex-grow-1">
+      <i class="bi bi-search lupa"></i>
       <input
-        id="texto"
         name="texto"
-        class="form-control"
-        placeholder="Café, cruasán…"
+        class="form-control ps-5"
+        placeholder="Buscar en la carta…"
+        aria-label="Buscar"
         [(ngModel)]="texto"
+        (ngModelChange)="filtrar()"
       />
     </div>
+    <button
+      type="button"
+      class="btn btn-outline-secondary d-md-none"
+      (click)="abiertos.set(!abiertos())"
+    >
+      Filtros
+    </button>
+  </div>
 
-    <div class="col-6 col-md-4 col-lg-2">
-      <label for="categoria" class="form-label">Categoría</label>
-      <select id="categoria" name="categoria" class="form-select" [(ngModel)]="categoriaId">
-        <option [ngValue]="null">Todas</option>
-        @for (c of categorias(); track c.id) {
-          <option [ngValue]="c.id">{{ c.nombre }}</option>
-        }
-      </select>
+  <div class="d-md-block" [class.d-none]="!abiertos()">
+    <!-- Categorías -->
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <button
+        type="button"
+        class="chip"
+        [class.activo]="categoriaId() === null"
+        (click)="elegirCategoria(null)"
+      >
+        Todas
+      </button>
+      @for (c of categorias(); track c.id) {
+        <button
+          type="button"
+          class="chip"
+          [class.activo]="categoriaId() === c.id"
+          (click)="elegirCategoria(c.id)"
+        >
+          {{ c.nombre }}
+        </button>
+      }
     </div>
 
-    <div class="col-6 col-md-4 col-lg-2">
-      <label for="precioMax" class="form-label">Precio máximo</label>
-      <div class="input-group">
+    <div class="row g-4 mt-1 align-items-end">
+      <div class="col-md-4">
+        <label for="precioMax" class="form-label">
+          Precio máximo ·
+          <span class="text-amber">{{
+            precioMax < precioTope ? formatearPrecio(precioMax) : 'sin límite'
+          }}</span>
+        </label>
         <input
           id="precioMax"
           name="precioMax"
-          type="number"
-          min="0"
+          type="range"
+          class="form-range"
+          min="1"
+          [max]="precioTope"
           step="0.5"
-          class="form-control"
           [(ngModel)]="precioMax"
+          (change)="filtrar()"
         />
-        <span class="input-group-text">€</span>
       </div>
-    </div>
 
-    <div class="col-6 col-md-4 col-lg-2">
-      <label for="alergeno" class="form-label">Sin alérgeno</label>
-      <select id="alergeno" name="alergeno" class="form-select" [(ngModel)]="sinAlergenoId">
-        <option [ngValue]="null">Cualquiera</option>
-        @for (a of alergenos(); track a.id) {
-          <option [ngValue]="a.id">{{ a.nombre }}</option>
-        }
-      </select>
-    </div>
-
-    <div class="col-6 col-md-4 col-lg-auto">
-      <div class="form-check mb-2">
-        <input
-          id="disponibles"
-          name="disponibles"
-          type="checkbox"
-          class="form-check-input"
-          [(ngModel)]="soloDisponibles"
-        />
-        <label for="disponibles" class="form-check-label">Disponibles</label>
+      <div class="col-md-5">
+        <span class="form-label">Sin alérgeno</span>
+        <div class="d-flex flex-wrap gap-2">
+          @for (a of alergenos(); track a.id) {
+            <button
+              type="button"
+              class="chip"
+              [class.activo]="sinAlergenoId() === a.id"
+              (click)="elegirAlergeno(a.id)"
+            >
+              {{ a.nombre }}
+            </button>
+          } @empty {
+            <small class="text-suave">Los alérgenos se cargarán de la API.</small>
+          }
+        </div>
       </div>
-    </div>
 
-    <div class="col-12 col-md-4 col-lg d-flex gap-2">
-      <button type="submit" class="btn btn-cafe flex-grow-1">
-        <i class="bi bi-funnel"></i> Filtrar
-      </button>
-      <button
-        type="button"
-        class="btn btn-outline-secondary"
-        (click)="limpiar()"
-        aria-label="Limpiar filtros"
-      >
-        <i class="bi bi-x-lg"></i>
-      </button>
+      <div class="col-md-3 d-flex flex-column align-items-md-end gap-2">
+        <div class="form-check form-switch d-flex align-items-center gap-2 mb-0">
+          <input
+            id="disponibles"
+            name="disponibles"
+            type="checkbox"
+            role="switch"
+            class="form-check-input mt-0"
+            [(ngModel)]="soloDisponibles"
+            (change)="filtrar()"
+          />
+          <label for="disponibles" class="form-check-label small" style="color: #f1ead8cc"
+            >Solo disponibles</label
+          >
+        </div>
+        <button type="button" class="btn btn-link btn-sm p-0 text-brass" (click)="limpiar()">
+          Limpiar filtros
+        </button>
+      </div>
     </div>
   </div>
 </form>

@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { Categoria } from '../../models/categoria';
 import { ProductoRequest } from '../../models/dto/producto-dto';
 import { OpcionAlergeno } from '../../models/filtros-carta';
@@ -11,7 +12,7 @@ import { OpcionAlergeno } from '../../models/filtros-carta';
  *  - edición: /admin/productos/:id/editar  → GET /productos/{id} + PUT /productos/{id} (endpoints 2 y 4)
  */
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, CabeceraPagina],
   selector: 'app-formulario-producto',
   styleUrl: './formulario-producto.scss',
   templateUrl: './formulario-producto.html',

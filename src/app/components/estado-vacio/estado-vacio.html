@@ -1,5 +1,14 @@
-<div class="text-center text-secondary py-5">
-  <i class="bi bi-{{ icono() }} display-4 d-block mb-3"></i>
-  <p class="mb-3">{{ mensaje() }}</p>
-  <ng-content />
+<div
+  class="d-flex flex-column align-items-center text-center px-4 py-5"
+  [class.glass]="conTarjeta()"
+>
+  <div class="icono mb-3">
+    <div class="halo"></div>
+    <app-hoja class="hoja" />
+  </div>
+  <h3 class="fs-3 mb-1">{{ mensaje() }}</h3>
+  @if (pista()) {
+    <p class="text-suave small mb-0" style="max-width: 20rem">{{ pista() }}</p>
+  }
+  <div class="mt-4"><ng-content /></div>
 </div>

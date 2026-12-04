@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EstadoPedido } from '../../components/estado-pedido/estado-pedido';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { Paginador } from '../../components/paginador/paginador';
 import { Pedido } from '../../models/pedido';
@@ -9,7 +10,7 @@ import { formatearPrecio } from '../../utils/precios';
 
 /** Pedidos del cliente conectado, paginados (endpoint 11: la API solo le devuelve los suyos). */
 @Component({
-  imports: [RouterLink, EstadoPedido, EstadoVacio, Paginador],
+  imports: [RouterLink, CabeceraPagina, EstadoPedido, EstadoVacio, Paginador],
   selector: 'app-mis-pedidos',
   styleUrl: './mis-pedidos.scss',
   templateUrl: './mis-pedidos.html',

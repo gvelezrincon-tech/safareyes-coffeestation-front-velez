@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EstadoPedido } from '../../components/estado-pedido/estado-pedido';
+import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { EstadoPedido as Estado } from '../../models/dto/pedido-dto';
 import { Pedido } from '../../models/pedido';
 import { formatearFechaHora } from '../../utils/fechas';
@@ -9,7 +10,7 @@ import { formatearPrecio } from '../../utils/precios';
 
 /** Seguimiento de un pedido del cliente: número de turno, estado y líneas (endpoint 10). */
 @Component({
-  imports: [RouterLink, EstadoPedido],
+  imports: [RouterLink, EstadoPedido, EstadoVacio],
   selector: 'app-seguimiento-pedido',
   styleUrl: './seguimiento-pedido.scss',
   templateUrl: './seguimiento-pedido.html',

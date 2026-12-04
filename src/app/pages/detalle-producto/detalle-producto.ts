@@ -1,11 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ArteProducto } from '../../components/arte-producto/arte-producto';
+import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { ListaAlergenos } from '../../components/lista-alergenos/lista-alergenos';
+import { Separador } from '../../components/separador/separador';
 import { Producto } from '../../models/producto';
 
 /** Detalle de un producto con sus alérgenos (endpoint 2: GET /productos/{id}). */
 @Component({
-  imports: [RouterLink, ListaAlergenos],
+  imports: [RouterLink, ArteProducto, EstadoVacio, ListaAlergenos, Separador],
   selector: 'app-detalle-producto',
   styleUrl: './detalle-producto.scss',
   templateUrl: './detalle-producto.html',

@@ -1,0 +1,39 @@
+.cabecera {
+  border-bottom: 1px solid #d9b36a33;
+  background: #0e1a14bf;
+  backdrop-filter: blur(24px);
+  z-index: 1030;
+}
+
+.navbar {
+  min-height: 4rem;
+}
+
+.nav-link {
+  border-radius: 999px;
+  padding: 0.5rem 1rem !important;
+  font-size: 0.9rem;
+  color: rgba(241, 234, 216, 0.7);
+  transition: all 0.2s;
+
+  &:hover,
+  &:focus {
+    color: var(--cs-cream);
+  }
+
+  &.active {
+    color: var(--cs-amber) !important;
+    background: #f2a5411a;
+    box-shadow: 0 0 18px -6px var(--cs-amber);
+  }
+}
+
+.btn-icono {
+  padding: 0.5rem;
+  color: rgba(241, 234, 216, 0.8);
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--cs-amber);
+  }
+}

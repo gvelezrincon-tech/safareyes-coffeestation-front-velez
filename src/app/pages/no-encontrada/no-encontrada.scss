@@ -1,0 +1,15 @@
+.numero {
+  font-size: clamp(6rem, 20vw, 10rem);
+  line-height: 1;
+  color: var(--cs-amber);
+  text-shadow: 0 0 60px #f2a54166;
+}
+
+.hoja {
+  width: 3rem;
+  height: 5.5rem;
+}
+
+.titulo {
+  font-size: clamp(2rem, 5vw, 3rem);
+}

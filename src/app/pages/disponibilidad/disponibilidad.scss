@@ -1,0 +1,15 @@
+.fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+
+  & + & {
+    border-top: 1px solid #f1ead80f;
+  }
+
+  &.apagado > div:first-child {
+    opacity: 0.55;
+  }
+}

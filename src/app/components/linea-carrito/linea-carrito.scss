@@ -1,0 +1,45 @@
+.miniatura {
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+/* Selector de cantidad tipo píldora */
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid #d9b36a66;
+  background: #0e1a1480;
+
+  button {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: none;
+    color: var(--cs-brass);
+
+    &:hover:not(:disabled) {
+      color: var(--cs-amber);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+
+  span {
+    width: 2rem;
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}

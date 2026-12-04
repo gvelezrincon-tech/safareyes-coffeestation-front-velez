@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Logo } from '../../components/logo/logo';
 import { RegistroRequest } from '../../models/dto/auth-dto';
 
 /** Registro de un cliente nuevo (POST /auth/registro). Se conecta con AuthService en la semana del login. */
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, Logo],
   selector: 'app-registro',
   styleUrl: './registro.scss',
   templateUrl: './registro.html',

@@ -1,7 +1,23 @@
-@for (alergeno of alergenos(); track alergeno) {
-  <span class="badge rounded-pill text-bg-warning me-1 mb-1">
-    <i class="bi bi-exclamation-triangle"></i> {{ alergeno }}
-  </span>
-} @empty {
-  <span class="badge rounded-pill text-bg-success">Sin alérgenos</span>
-}
+<div
+  class="d-flex flex-wrap align-items-center"
+  [class.gap-2]="!conNombre()"
+  [class.gap-4]="conNombre()"
+>
+  @for (alergeno of alergenos(); track alergeno) {
+    <span class="d-inline-flex align-items-center gap-2" [title]="alergeno">
+      <span
+        class="circulo"
+        [style.color]="estilo(alergeno).color"
+        [style.background]="estilo(alergeno).color + '1f'"
+        [style.border-color]="estilo(alergeno).color + '55'"
+      >
+        <i class="bi {{ estilo(alergeno).icono }}"></i>
+      </span>
+      @if (conNombre()) {
+        <span class="small text-capitalize" style="color: #f1ead8cc">{{ alergeno }}</span>
+      }
+    </span>
+  } @empty {
+    <span class="small text-bio">Sin alérgenos</span>
+  }
+</div>

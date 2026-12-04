@@ -1,0 +1,16 @@
+.pedido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.turno {
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--cs-amber);
+  min-width: 4.5rem;
+}

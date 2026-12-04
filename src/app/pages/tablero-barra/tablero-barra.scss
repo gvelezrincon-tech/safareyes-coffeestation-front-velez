@@ -1,0 +1,24 @@
+/* Cada columna se tiñe con el color de su estado (variable --color) */
+.columna {
+  padding: 1rem;
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--color) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color) 19%, transparent);
+  min-height: 24rem;
+}
+
+.cuenta {
+  color: var(--color);
+  line-height: 1;
+}
+
+.vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #6bd68a40;
+  background: #6bd68a14;
+  color: var(--cs-bio);
+}

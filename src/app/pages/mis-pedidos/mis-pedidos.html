@@ -1,45 +1,39 @@
-<h1 class="h3 mb-3"><i class="bi bi-receipt text-cafe"></i> Mis pedidos</h1>
+<app-cabecera-pagina
+  antetitulo="Tu historial"
+  titulo="Mis pedidos"
+  subtitulo="Consulta el estado de tus pedidos y los que ya recogiste."
+/>
 
 @if (cargando()) {
   <div class="text-center py-5">
-    <div class="spinner-border text-secondary" role="status"></div>
+    <div class="spinner-border" role="status"></div>
   </div>
 } @else if (error()) {
   <div class="alert alert-danger">{{ error() }}</div>
 } @else if (pedidos().length === 0) {
-  <app-estado-vacio icono="receipt" mensaje="Todavía no has hecho ningún pedido.">
+  <app-estado-vacio
+    mensaje="Aún no has pedido nada"
+    pista="Cuando hagas tu primer pedido podrás seguirlo desde aquí."
+  >
     <a routerLink="/carta" class="btn btn-cafe">Pedir algo</a>
   </app-estado-vacio>
 } @else {
-  <div class="table-responsive">
-    <table class="table table-hover align-middle bg-white shadow-sm">
-      <thead>
-        <tr>
-          <th>Turno</th>
-          <th>Fecha</th>
-          <th>Productos</th>
-          <th>Total</th>
-          <th>Estado</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (pedido of pedidos(); track pedido.id) {
-          <tr>
-            <td class="fw-bold">#{{ pedido.numeroTurno }}</td>
-            <td>{{ formatearFechaHora(pedido.fechaHora) }}</td>
-            <td>{{ pedido.totalUnidades }}</td>
-            <td>{{ formatearPrecio(pedido.total) }}</td>
-            <td><app-estado-pedido [estado]="pedido.estado" /></td>
-            <td class="text-end">
-              <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/mis-pedidos', pedido.id]"
-                >Ver</a
-              >
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+  <div class="d-flex flex-column gap-3">
+    @for (pedido of pedidos(); track pedido.id) {
+      <a class="glass glass-hover pedido slide-in" [routerLink]="['/mis-pedidos', pedido.id]">
+        <span class="serif turno">#{{ pedido.numeroTurno }}</span>
+        <div class="flex-grow-1">
+          <div class="text-body">{{ formatearFechaHora(pedido.fechaHora) }}</div>
+          <small class="text-suave"
+            >{{ pedido.totalUnidades }}
+            {{ pedido.totalUnidades === 1 ? 'producto' : 'productos' }}</small
+          >
+        </div>
+        <app-estado-pedido [estado]="pedido.estado" />
+        <span class="serif fs-3 text-amber">{{ formatearPrecio(pedido.total) }}</span>
+        <i class="bi bi-chevron-right text-brass"></i>
+      </a>
+    }
   </div>
   <app-paginador
     [numero]="pagina()"

@@ -1,0 +1,29 @@
+.lupa {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cs-brass);
+}
+
+/* Chip seleccionable (categorías y alérgenos) */
+.chip {
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.875rem;
+  border: 1px solid #f1ead826;
+  background: none;
+  color: #f1ead8b3;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #f1ead866;
+  }
+
+  &.activo {
+    background: #f2a54126;
+    border-color: var(--cs-amber);
+    color: var(--cs-amber);
+    box-shadow: 0 0 16px -4px var(--cs-amber);
+  }
+}

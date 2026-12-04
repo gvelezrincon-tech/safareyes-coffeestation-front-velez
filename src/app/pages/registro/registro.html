@@ -1,7 +1,9 @@
-<div class="row justify-content-center">
-  <div class="col-md-8 col-lg-5">
-    <form class="card card-body shadow-sm" #formulario="ngForm" (ngSubmit)="registrarse()">
-      <h1 class="h4 text-center mb-3">Crear una cuenta</h1>
+<div class="row justify-content-center py-md-4">
+  <div class="col-md-8 col-lg-6">
+    <form class="glass p-4 p-md-5" #formulario="ngForm" (ngSubmit)="registrarse()">
+      <div class="d-flex justify-content-center mb-4"><app-logo [tamano]="40" /></div>
+      <h1 class="text-center mb-1">Crea tu cuenta</h1>
+      <p class="text-center text-suave mb-4">Pide desde el móvil y recoge sin esperas.</p>
 
       <div class="mb-3">
         <label for="nombre" class="form-label">Nombre</label>
@@ -57,7 +59,7 @@
       </div>
       <div class="mb-3">
         <label for="dni" class="form-label"
-          >DNI <small class="text-secondary">(opcional)</small></label
+          >DNI <span class="text-suave text-lowercase">(opcional)</span></label
         >
         <input
           id="dni"
@@ -66,7 +68,9 @@
           placeholder="12345678Z"
           [(ngModel)]="datos.dni"
         />
-        <div class="form-text">Si eres socio de FitZone, tendrás un 10 % de descuento.</div>
+        <div class="form-text text-suave">
+          Si eres socio de FitZone, tendrás un 10 % de descuento.
+        </div>
       </div>
 
       @if (error()) {
@@ -74,12 +78,14 @@
       }
       <button
         type="submit"
-        class="btn btn-cafe w-100"
+        class="btn btn-cafe btn-lg w-100 mt-2"
         [disabled]="formulario.invalid || enviando()"
       >
         Registrarme
       </button>
-      <p class="text-center small mt-3 mb-0">¿Ya tienes cuenta? <a routerLink="/login">Entra</a></p>
+      <p class="text-center small text-suave mt-4 mb-0">
+        ¿Ya tienes cuenta? <a routerLink="/login">Entra</a>
+      </p>
     </form>
   </div>
 </div>

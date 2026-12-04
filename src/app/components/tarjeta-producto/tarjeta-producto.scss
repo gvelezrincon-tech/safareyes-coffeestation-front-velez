@@ -1,0 +1,19 @@
+.arte {
+  height: 11rem;
+}
+
+.agotado {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0e1a14b3;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f1ead8b3;
+}
+
+.mt-auto {
+  margin-top: auto !important;
+}

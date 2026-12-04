@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { LineaCarrito } from '../../components/linea-carrito/linea-carrito';
 import { ValidarCuponResponse } from '../../models/dto/cupon-dto';
@@ -18,7 +19,7 @@ import {
  * Lo usan el cliente desde la app y el barista en la barra (este puede indicar el DNI de socio FitZone).
  */
 @Component({
-  imports: [FormsModule, RouterLink, LineaCarrito, EstadoVacio],
+  imports: [FormsModule, RouterLink, CabeceraPagina, LineaCarrito, EstadoVacio],
   selector: 'app-carrito',
   styleUrl: './carrito.scss',
   templateUrl: './carrito.html',

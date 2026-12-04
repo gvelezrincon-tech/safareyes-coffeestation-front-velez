@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { FiltrosCarta } from '../../components/filtros-carta/filtros-carta';
 import { Paginador } from '../../components/paginador/paginador';
@@ -12,7 +13,7 @@ import { Producto } from '../../models/producto';
  * De momento sin datos: en la etapa de la API, ProductoService y CategoriaService rellenarán estas signals.
  */
 @Component({
-  imports: [FiltrosCarta, TarjetaProducto, Paginador, EstadoVacio],
+  imports: [CabeceraPagina, FiltrosCarta, TarjetaProducto, Paginador, EstadoVacio],
   selector: 'app-carta',
   styleUrl: './carta.scss',
   templateUrl: './carta.html',

@@ -1,13 +1,17 @@
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-  <h1 class="h3 mb-0"><i class="bi bi-kanban text-cafe"></i> Tablero de barra</h1>
-  <div class="d-flex align-items-center gap-2">
-    <small class="text-secondary">
+<app-cabecera-pagina
+  antetitulo="Barra"
+  titulo="Tablero de pedidos"
+  subtitulo="Los pedidos de hoy, de izquierda a derecha según avanzan."
+>
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <span class="vivo small">
+      <span class="punto-vivo"></span>
       @if (ultimaActualizacion(); as hora) {
         Actualizado a las {{ formatearHora(hora) }}
       } @else {
         Sin actualizar
       }
-    </small>
+    </span>
     <button class="btn btn-outline-secondary btn-sm" (click)="actualizar()">
       <i class="bi bi-arrow-clockwise"></i> Actualizar
     </button>
@@ -18,30 +22,33 @@
       ><i class="bi bi-plus-lg"></i> Nuevo pedido</a
     >
   </div>
-</div>
+</app-cabecera-pagina>
 
 @if (error()) {
   <div class="alert alert-danger">{{ error() }}</div>
 }
 
-<div class="row g-3">
+<div class="row g-4">
   @for (estado of columnas; track estado) {
     <div class="col-md-4">
-      <div class="bg-white rounded shadow-sm p-3 h-100">
-        <h2 class="h5 d-flex justify-content-between">
-          {{ textoEstado(estado) }}
-          <span class="badge rounded-pill text-bg-secondary">{{ grupos()[estado].length }}</span>
-        </h2>
-        @for (pedido of grupos()[estado]; track pedido.id) {
-          <app-tarjeta-pedido
-            [pedido]="pedido"
-            (avanzar)="avanzar($event)"
-            (cancelar)="cancelar($event)"
-          />
-        } @empty {
-          <p class="text-secondary small text-center py-4 mb-0">No hay pedidos</p>
-        }
-      </div>
+      <section class="columna h-100" [style.--color]="color(estado)">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+          <app-estado-pedido [estado]="estado" />
+          <span class="serif fs-3 cuenta">{{ grupos()[estado].length }}</span>
+        </header>
+        <div class="d-flex flex-column gap-3">
+          @for (pedido of grupos()[estado]; track pedido.id) {
+            <app-tarjeta-pedido
+              class="slide-in"
+              [pedido]="pedido"
+              (avanzar)="avanzar($event)"
+              (cancelar)="cancelar($event)"
+            />
+          } @empty {
+            <p class="text-suave small text-center py-5 mb-0">No hay pedidos</p>
+          }
+        </div>
+      </section>
     </div>
   }
 </div>

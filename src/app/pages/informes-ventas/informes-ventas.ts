@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { ProductoTop } from '../../models/producto-top';
 import { VentasDia } from '../../models/ventas-dia';
@@ -9,7 +10,7 @@ import { formatearPrecio } from '../../utils/precios';
 
 /** Informes de ventas: ventas del día (endpoint 15) y ranking de productos (endpoint 16). */
 @Component({
-  imports: [FormsModule, RouterLink, EstadoVacio],
+  imports: [FormsModule, CabeceraPagina, EstadoVacio],
   selector: 'app-informes-ventas',
   styleUrl: './informes-ventas.scss',
   templateUrl: './informes-ventas.html',

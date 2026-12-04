@@ -1,17 +1,14 @@
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a routerLink="/admin">Administración</a></li>
-    <li class="breadcrumb-item active" aria-current="page">Cupones</li>
-  </ol>
-</nav>
-
-<h1 class="h3 mb-3"><i class="bi bi-ticket-perforated text-cafe"></i> Cupones</h1>
+<app-cabecera-pagina
+  antetitulo="Administración"
+  titulo="Cupones"
+  subtitulo="Crea cupones de descuento y comprueba si un código es válido."
+/>
 
 <div class="row g-4">
   <!-- Alta de cupón -->
   <div class="col-lg-7">
-    <form class="card card-body shadow-sm" #formulario="ngForm" (ngSubmit)="crear()">
-      <h2 class="h5">Nuevo cupón</h2>
+    <form class="glass p-4 d-flex flex-column" #formulario="ngForm" (ngSubmit)="crear()">
+      <h2 class="h3 mb-3">Nuevo cupón</h2>
       <div class="row g-3">
         <div class="col-md-6">
           <label for="codigo" class="form-label">Código *</label>
@@ -99,7 +96,7 @@
         </div>
         <div class="col-md-4">
           <label for="cliente" class="form-label"
-            >Id de cliente <small class="text-secondary">(personal)</small></label
+            >Id de cliente <small class="text-suave text-lowercase">(personal)</small></label
           >
           <input
             id="cliente"
@@ -127,8 +124,8 @@
 
   <!-- Comprobador de códigos -->
   <div class="col-lg-5">
-    <form class="card card-body shadow-sm mb-4" (ngSubmit)="comprobar()">
-      <h2 class="h5">Comprobar un código</h2>
+    <form class="glass p-4 mb-4 d-flex flex-column" (ngSubmit)="comprobar()">
+      <h2 class="h3 mb-3">Comprobar un código</h2>
       <div class="row g-2">
         <div class="col-7">
           <input
@@ -171,17 +168,19 @@
       }
     </form>
 
-    <div class="card shadow-sm">
-      <div class="card-header fw-semibold">Creados en esta sesión</div>
+    <section class="glass p-4">
+      <h2 class="h3 mb-3">Creados en esta sesión</h2>
       <ul class="list-group list-group-flush">
         @for (cupon of creados(); track cupon.id) {
           <li class="list-group-item d-flex justify-content-between">
-            <span class="fw-semibold">{{ cupon.codigo }}</span><span>{{ cupon.descripcion }}</span>
+            <span class="text-amber fw-semibold">{{ cupon.codigo }}</span><span>{{
+              cupon.descripcion
+            }}</span>
           </li>
         } @empty {
-          <li class="list-group-item text-secondary small">Todavía no has creado ningún cupón.</li>
+          <li class="list-group-item text-suave small">Todavía no has creado ningún cupón.</li>
         }
       </ul>
-    </div>
+    </section>
   </div>
 </div>

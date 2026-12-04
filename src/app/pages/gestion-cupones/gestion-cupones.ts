@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { Cupon } from '../../models/cupon';
 import { CuponRequest, ValidarCuponResponse } from '../../models/dto/cupon-dto';
 
@@ -9,7 +10,7 @@ import { CuponRequest, ValidarCuponResponse } from '../../models/dto/cupon-dto';
  * La API no tiene un listado de cupones, así que solo se muestran los creados en esta sesión.
  */
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, CabeceraPagina],
   selector: 'app-gestion-cupones',
   styleUrl: './gestion-cupones.scss',
   templateUrl: './gestion-cupones.html',

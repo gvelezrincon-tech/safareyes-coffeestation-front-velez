@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { Categoria } from '../../models/categoria';
 import { Producto } from '../../models/producto';
@@ -9,7 +10,7 @@ import { formatearPrecio } from '../../utils/precios';
  * El barista marca algo como agotado producto a producto o una categoría entera de golpe.
  */
 @Component({
-  imports: [EstadoVacio],
+  imports: [CabeceraPagina, EstadoVacio],
   selector: 'app-disponibilidad',
   styleUrl: './disponibilidad.scss',
   templateUrl: './disponibilidad.html',
