@@ -1,5 +1,5 @@
-<div class="mb-4 mb-md-5">
-  <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+<div class="mb-4 mb-md-5" [class.portada]="fondo()" [style.--foto]="fondo()">
+  <div class="contenido d-flex flex-wrap align-items-end justify-content-between gap-3">
     <div>
       @if (antetitulo()) {
         <div class="etiqueta text-teal mb-1">{{ antetitulo() }}</div>

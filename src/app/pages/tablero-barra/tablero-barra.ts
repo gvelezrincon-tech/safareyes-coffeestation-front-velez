@@ -7,6 +7,7 @@ import { EstadoPedido as Estado } from '../../models/dto/pedido-dto';
 import { Pedido } from '../../models/pedido';
 import { formatearHora } from '../../utils/fechas';
 import { agruparPorEstado } from '../../utils/pedidos';
+import { FOTOS } from '../../utils/fotos';
 
 /**
  * Tablero de barra: los pedidos de hoy en columnas por estado (endpoints 11 y 12).
@@ -19,6 +20,9 @@ import { agruparPorEstado } from '../../utils/pedidos';
   templateUrl: './tablero-barra.html',
 })
 export class TableroBarra {
+  /** Fotos de Unsplash para la portada. */
+  protected readonly fotos = FOTOS;
+
   readonly pedidos = signal<Pedido[]>([]);
   readonly ultimaActualizacion = signal<Date | null>(null);
   readonly cargando = signal(false);

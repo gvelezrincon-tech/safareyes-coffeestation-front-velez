@@ -1,4 +1,5 @@
 <app-cabecera-pagina
+  [foto]="fotos.letrero"
   antetitulo="Administración"
   titulo="Panel"
   subtitulo="Todo lo que necesitas para llevar la cafetería."
@@ -12,7 +13,9 @@
         [routerLink]="opcion.ruta"
         [style.--color]="opcion.color"
       >
-        <span class="icono"><i class="bi bi-{{ opcion.icono }}"></i></span>
+        <div class="foto" [style.background-image]="'url(' + urlFoto(opcion.foto, 500) + ')'">
+          <span class="icono"><i class="bi bi-{{ opcion.icono }}"></i></span>
+        </div>
         <h2 class="h3 mt-4 mb-1">{{ opcion.titulo }}</h2>
         <p class="text-suave small mb-0">{{ opcion.descripcion }}</p>
         <span class="small mt-auto pt-4 ir">Entrar <i class="bi bi-arrow-right"></i></span>

@@ -7,6 +7,7 @@ import { ProductoTop } from '../../models/producto-top';
 import { VentasDia } from '../../models/ventas-dia';
 import { fechaIso, primerDiaDelMes } from '../../utils/fechas';
 import { formatearPrecio } from '../../utils/precios';
+import { FOTOS } from '../../utils/fotos';
 
 /** Informes de ventas: ventas del día (endpoint 15) y ranking de productos (endpoint 16). */
 @Component({
@@ -16,6 +17,9 @@ import { formatearPrecio } from '../../utils/precios';
   templateUrl: './informes-ventas.html',
 })
 export class InformesVentas {
+  /** Fotos de Unsplash para la portada. */
+  protected readonly fotos = FOTOS;
+
   readonly ventas = signal<VentasDia | null>(null);
   readonly ranking = signal<ProductoTop[]>([]);
   readonly cargando = signal(false);

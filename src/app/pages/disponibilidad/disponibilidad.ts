@@ -4,6 +4,7 @@ import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { Categoria } from '../../models/categoria';
 import { Producto } from '../../models/producto';
 import { formatearPrecio } from '../../utils/precios';
+import { FOTOS } from '../../utils/fotos';
 
 /**
  * Disponibilidad de productos y categorías (endpoints 5, 7, 8 y 1).
@@ -16,6 +17,9 @@ import { formatearPrecio } from '../../utils/precios';
   templateUrl: './disponibilidad.html',
 })
 export class Disponibilidad {
+  /** Fotos de Unsplash para la portada. */
+  protected readonly fotos = FOTOS;
+
   readonly categorias = signal<Categoria[]>([]);
   readonly productos = signal<Producto[]>([]);
   readonly cargando = signal(false);

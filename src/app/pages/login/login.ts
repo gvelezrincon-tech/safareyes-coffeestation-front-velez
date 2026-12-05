@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Logo } from '../../components/logo/logo';
 import { LoginRequest } from '../../models/dto/auth-dto';
+import { FOTOS, urlFoto } from '../../utils/fotos';
 
 /** Inicio de sesión (POST /auth/login). Se conecta con AuthService en la semana del login. */
 @Component({
@@ -12,6 +13,9 @@ import { LoginRequest } from '../../models/dto/auth-dto';
   templateUrl: './login.html',
 })
 export class Login {
+  /** Foto del lateral (Unsplash). */
+  protected readonly fondo = `url(${urlFoto(FOTOS.vertido, 900)})`;
+
   readonly enviando = signal(false);
   readonly error = signal<string | null>(null);
 

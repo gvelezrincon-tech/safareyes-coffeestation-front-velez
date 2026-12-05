@@ -7,6 +7,7 @@ import { Paginador } from '../../components/paginador/paginador';
 import { Pedido } from '../../models/pedido';
 import { formatearFechaHora } from '../../utils/fechas';
 import { formatearPrecio } from '../../utils/precios';
+import { FOTOS } from '../../utils/fotos';
 
 /** Pedidos del cliente conectado, paginados (endpoint 11: la API solo le devuelve los suyos). */
 @Component({
@@ -16,6 +17,9 @@ import { formatearPrecio } from '../../utils/precios';
   templateUrl: './mis-pedidos.html',
 })
 export class MisPedidos {
+  /** Fotos de Unsplash para la portada. */
+  protected readonly fotos = FOTOS;
+
   readonly pedidos = signal<Pedido[]>([]);
   readonly pagina = signal(0);
   readonly totalPaginas = signal(0);

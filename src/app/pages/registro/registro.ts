@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Logo } from '../../components/logo/logo';
 import { RegistroRequest } from '../../models/dto/auth-dto';
+import { FOTOS, urlFoto } from '../../utils/fotos';
 
 /** Registro de un cliente nuevo (POST /auth/registro). Se conecta con AuthService en la semana del login. */
 @Component({
@@ -12,6 +13,9 @@ import { RegistroRequest } from '../../models/dto/auth-dto';
   templateUrl: './registro.html',
 })
 export class Registro {
+  /** Foto del lateral (Unsplash). */
+  protected readonly fondo = `url(${urlFoto(FOTOS.jardin, 900)})`;
+
   readonly enviando = signal(false);
   readonly error = signal<string | null>(null);
   readonly erroresCampos = signal<Record<string, string>>({});

@@ -1,51 +1,56 @@
 <div class="row justify-content-center py-md-4">
-  <div class="col-md-7 col-lg-5">
-    <form class="glass p-4 p-md-5" #formulario="ngForm" (ngSubmit)="entrar()">
-      <div class="d-flex justify-content-center mb-4"><app-logo [tamano]="40" /></div>
-      <h1 class="text-center mb-1">Bienvenido de nuevo</h1>
-      <p class="text-center text-suave mb-4">Entra para pedir y seguir tus pedidos.</p>
-
-      <div class="mb-3">
-        <label for="email" class="form-label">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          class="form-control"
-          required
-          autocomplete="username"
-          [(ngModel)]="datos.email"
-        />
+  <div class="col-lg-11 col-xl-10">
+    <div class="glass acceso">
+      <div class="foto d-none d-lg-flex" [style.background-image]="fondo">
+        <span class="frase">Tu café, sin colas.</span>
       </div>
-      <div class="mb-3">
-        <label for="password" class="form-label">Contraseña</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          class="form-control"
-          required
-          autocomplete="current-password"
-          [(ngModel)]="datos.password"
-        />
-      </div>
+      <form class="formulario p-4 p-md-5" #formulario="ngForm" (ngSubmit)="entrar()">
+        <div class="d-flex justify-content-center mb-4"><app-logo [tamano]="40" /></div>
+        <h1 class="text-center mb-1">Bienvenido de nuevo</h1>
+        <p class="text-center text-suave mb-4">Entra para pedir y seguir tus pedidos.</p>
 
-      @if (error()) {
-        <div class="alert alert-danger">{{ error() }}</div>
-      }
-      <button
-        type="submit"
-        class="btn btn-cafe btn-lg w-100 mt-2"
-        [disabled]="formulario.invalid || enviando()"
-      >
-        @if (enviando()) {
-          <span class="spinner-border spinner-border-sm"></span>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="form-control"
+            required
+            autocomplete="username"
+            [(ngModel)]="datos.email"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Contraseña</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            class="form-control"
+            required
+            autocomplete="current-password"
+            [(ngModel)]="datos.password"
+          />
+        </div>
+
+        @if (error()) {
+          <div class="alert alert-danger">{{ error() }}</div>
         }
-        Entrar
-      </button>
-      <p class="text-center small text-suave mt-4 mb-0">
-        ¿No tienes cuenta? <a routerLink="/registro">Regístrate</a>
-      </p>
-    </form>
+        <button
+          type="submit"
+          class="btn btn-cafe btn-lg w-100 mt-2"
+          [disabled]="formulario.invalid || enviando()"
+        >
+          @if (enviando()) {
+            <span class="spinner-border spinner-border-sm"></span>
+          }
+          Entrar
+        </button>
+        <p class="text-center small text-suave mt-4 mb-0">
+          ¿No tienes cuenta? <a routerLink="/registro">Regístrate</a>
+        </p>
+      </form>
+    </div>
   </div>
 </div>

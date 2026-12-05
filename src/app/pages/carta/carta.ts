@@ -7,6 +7,7 @@ import { TarjetaProducto } from '../../components/tarjeta-producto/tarjeta-produ
 import { Categoria } from '../../models/categoria';
 import { FiltrosCarta as Filtros, OpcionAlergeno } from '../../models/filtros-carta';
 import { Producto } from '../../models/producto';
+import { FOTOS } from '../../utils/fotos';
 
 /**
  * Carta con filtros y paginación (endpoints 1 y 7).
@@ -19,6 +20,9 @@ import { Producto } from '../../models/producto';
   templateUrl: './carta.html',
 })
 export class Carta {
+  /** Fotos de Unsplash para la portada. */
+  protected readonly fotos = FOTOS;
+
   readonly productos = signal<Producto[]>([]);
   readonly categorias = signal<Categoria[]>([]);
   readonly alergenos = signal<OpcionAlergeno[]>([]);

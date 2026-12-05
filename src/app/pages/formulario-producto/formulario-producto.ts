@@ -5,6 +5,7 @@ import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina
 import { Categoria } from '../../models/categoria';
 import { ProductoRequest } from '../../models/dto/producto-dto';
 import { OpcionAlergeno } from '../../models/filtros-carta';
+import { FOTOS } from '../../utils/fotos';
 
 /**
  * Formulario de producto. La misma página sirve para:
@@ -18,6 +19,9 @@ import { OpcionAlergeno } from '../../models/filtros-carta';
   templateUrl: './formulario-producto.html',
 })
 export class FormularioProducto {
+  /** Fotos de Unsplash para la portada. */
+  protected readonly fotos = FOTOS;
+
   private readonly ruta = inject(ActivatedRoute);
 
   /** id del producto si estamos editando; null si es un alta. */

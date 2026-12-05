@@ -1,91 +1,96 @@
 <div class="row justify-content-center py-md-4">
-  <div class="col-md-8 col-lg-6">
-    <form class="glass p-4 p-md-5" #formulario="ngForm" (ngSubmit)="registrarse()">
-      <div class="d-flex justify-content-center mb-4"><app-logo [tamano]="40" /></div>
-      <h1 class="text-center mb-1">Crea tu cuenta</h1>
-      <p class="text-center text-suave mb-4">Pide desde el móvil y recoge sin esperas.</p>
+  <div class="col-lg-11 col-xl-10">
+    <div class="glass acceso">
+      <div class="foto d-none d-lg-flex" [style.background-image]="fondo">
+        <span class="frase">Pide desde el móvil, recoge en la barra.</span>
+      </div>
+      <form class="formulario p-4 p-md-5" #formulario="ngForm" (ngSubmit)="registrarse()">
+        <div class="d-flex justify-content-center mb-4"><app-logo [tamano]="40" /></div>
+        <h1 class="text-center mb-1">Crea tu cuenta</h1>
+        <p class="text-center text-suave mb-4">Pide desde el móvil y recoge sin esperas.</p>
 
-      <div class="mb-3">
-        <label for="nombre" class="form-label">Nombre</label>
-        <input
-          id="nombre"
-          name="nombre"
-          class="form-control"
-          required
-          autocomplete="name"
-          [(ngModel)]="datos.nombre"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="email" class="form-label">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          class="form-control"
-          required
-          autocomplete="email"
-          [(ngModel)]="datos.email"
-          [class.is-invalid]="erroresCampos()['email']"
-        />
-        <div class="invalid-feedback">{{ erroresCampos()['email'] }}</div>
-      </div>
-      <div class="row g-3 mb-3">
-        <div class="col-sm-6">
-          <label for="password" class="form-label">Contraseña</label>
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nombre</label>
           <input
-            id="password"
-            name="password"
-            type="password"
+            id="nombre"
+            name="nombre"
             class="form-control"
             required
-            minlength="6"
-            autocomplete="new-password"
-            [(ngModel)]="datos.password"
+            autocomplete="name"
+            [(ngModel)]="datos.nombre"
           />
         </div>
-        <div class="col-sm-6">
-          <label for="repetir" class="form-label">Repite la contraseña</label>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
           <input
-            id="repetir"
-            name="repetir"
-            type="password"
+            id="email"
+            name="email"
+            type="email"
             class="form-control"
             required
-            autocomplete="new-password"
-            [(ngModel)]="repetirPassword"
+            autocomplete="email"
+            [(ngModel)]="datos.email"
+            [class.is-invalid]="erroresCampos()['email']"
           />
+          <div class="invalid-feedback">{{ erroresCampos()['email'] }}</div>
         </div>
-      </div>
-      <div class="mb-3">
-        <label for="dni" class="form-label"
-          >DNI <span class="text-suave text-lowercase">(opcional)</span></label
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            <label for="password" class="form-label">Contraseña</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              class="form-control"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              [(ngModel)]="datos.password"
+            />
+          </div>
+          <div class="col-sm-6">
+            <label for="repetir" class="form-label">Repite la contraseña</label>
+            <input
+              id="repetir"
+              name="repetir"
+              type="password"
+              class="form-control"
+              required
+              autocomplete="new-password"
+              [(ngModel)]="repetirPassword"
+            />
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="dni" class="form-label"
+            >DNI <span class="text-suave text-lowercase">(opcional)</span></label
+          >
+          <input
+            id="dni"
+            name="dni"
+            class="form-control"
+            placeholder="12345678Z"
+            [(ngModel)]="datos.dni"
+          />
+          <div class="form-text text-suave">
+            Si eres socio de FitZone, tendrás un 10 % de descuento.
+          </div>
+        </div>
+
+        @if (error()) {
+          <div class="alert alert-danger">{{ error() }}</div>
+        }
+        <button
+          type="submit"
+          class="btn btn-cafe btn-lg w-100 mt-2"
+          [disabled]="formulario.invalid || enviando()"
         >
-        <input
-          id="dni"
-          name="dni"
-          class="form-control"
-          placeholder="12345678Z"
-          [(ngModel)]="datos.dni"
-        />
-        <div class="form-text text-suave">
-          Si eres socio de FitZone, tendrás un 10 % de descuento.
-        </div>
-      </div>
-
-      @if (error()) {
-        <div class="alert alert-danger">{{ error() }}</div>
-      }
-      <button
-        type="submit"
-        class="btn btn-cafe btn-lg w-100 mt-2"
-        [disabled]="formulario.invalid || enviando()"
-      >
-        Registrarme
-      </button>
-      <p class="text-center small text-suave mt-4 mb-0">
-        ¿Ya tienes cuenta? <a routerLink="/login">Entra</a>
-      </p>
-    </form>
+          Registrarme
+        </button>
+        <p class="text-center small text-suave mt-4 mb-0">
+          ¿Ya tienes cuenta? <a routerLink="/login">Entra</a>
+        </p>
+      </form>
+    </div>
   </div>
 </div>

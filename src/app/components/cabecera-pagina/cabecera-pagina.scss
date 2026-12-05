@@ -2,3 +2,28 @@
   font-size: clamp(2.25rem, 4vw, 3rem);
   line-height: 1.1;
 }
+
+/* Portada con foto: la foto se aclara por la izquierda para que el texto se lea */
+.portada {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid #1c2a2214;
+  box-shadow: 0 18px 36px -24px #1c2a2266;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 4vw, 3rem) 1.5rem;
+  min-height: 17rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    linear-gradient(90deg, #fbf8f1f5 0%, #fbf8f1d9 40%, #fbf8f126 75%, transparent 100%),
+    var(--foto) center / cover no-repeat;
+
+  .titulo {
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .contenido > div:first-child {
+    max-width: 34rem;
+  }
+}

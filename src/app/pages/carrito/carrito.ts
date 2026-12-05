@@ -6,6 +6,7 @@ import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { LineaCarrito } from '../../components/linea-carrito/linea-carrito';
 import { ValidarCuponResponse } from '../../models/dto/cupon-dto';
 import { LineaCarrito as Linea } from '../../models/linea-carrito';
+import { FOTOS } from '../../utils/fotos';
 import {
   calcularBase,
   calcularIva,
@@ -25,6 +26,9 @@ import {
   templateUrl: './carrito.html',
 })
 export class Carrito {
+  /** Fotos de Unsplash para la portada. */
+  protected readonly fotos = FOTOS;
+
   /** Siguiente etapa: estas líneas vendrán de CarritoService (la clase Carrito guardada en una signal). */
   readonly lineas = signal<Linea[]>([]);
   readonly cupon = signal<ValidarCuponResponse | null>(null);

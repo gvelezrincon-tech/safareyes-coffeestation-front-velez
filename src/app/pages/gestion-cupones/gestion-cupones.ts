@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { Cupon } from '../../models/cupon';
 import { CuponRequest, ValidarCuponResponse } from '../../models/dto/cupon-dto';
+import { FOTOS } from '../../utils/fotos';
 
 /**
  * Cupones: formulario de alta (endpoint 13) y comprobador de códigos (endpoint 14).
@@ -16,6 +17,9 @@ import { CuponRequest, ValidarCuponResponse } from '../../models/dto/cupon-dto';
   templateUrl: './gestion-cupones.html',
 })
 export class GestionCupones {
+  /** Fotos de Unsplash para la portada. */
+  protected readonly fotos = FOTOS;
+
   readonly creados = signal<Cupon[]>([]);
   readonly resultado = signal<ValidarCuponResponse | null>(null);
   readonly guardando = signal(false);

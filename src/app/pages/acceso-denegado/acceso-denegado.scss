@@ -6,11 +6,19 @@
   place-items: center;
   font-size: 2.5rem;
   color: var(--cs-rose);
-  background: #e8767f1a;
-  border: 1px solid #e8767f4d;
-  box-shadow: 0 0 48px -12px var(--cs-rose);
+  background: #c94a551a;
+  border: 1px solid #c94a554d;
 }
 
 .titulo {
   font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.foto {
+  width: 11rem;
+  height: 11rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  box-shadow: 0 16px 32px -18px #1c2a2280;
 }

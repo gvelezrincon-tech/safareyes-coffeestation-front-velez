@@ -1,7 +1,8 @@
 .opcion {
   display: flex;
   flex-direction: column;
-  padding: 1.75rem;
+  padding: 0 1.5rem 1.5rem;
+  overflow: hidden;
   text-decoration: none;
   color: inherit;
 }
@@ -16,9 +17,27 @@
   color: var(--color);
   background: color-mix(in srgb, var(--color) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--color) 30%, transparent);
-  box-shadow: 0 0 24px -8px var(--color);
 }
 
 .ir {
   color: var(--color);
+}
+
+/* Foto de la tarjeta, fundida con el blanco por abajo */
+.foto {
+  position: relative;
+  height: 9rem;
+  margin: 0 -1.5rem;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 1.5rem;
+
+  .icono {
+    position: relative;
+    transform: translateY(45%);
+    background: #fffffff2;
+    box-shadow: 0 6px 16px -8px #1c2a2266;
+  }
 }

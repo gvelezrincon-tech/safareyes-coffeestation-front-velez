@@ -7,6 +7,7 @@ import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { Paginador } from '../../components/paginador/paginador';
 import { Producto } from '../../models/producto';
 import { formatearPrecio } from '../../utils/precios';
+import { FOTOS } from '../../utils/fotos';
 
 /** Gestión de la carta: listado de productos con acceso a editar y dar de baja (endpoints 1 y 6). */
 @Component({
@@ -16,6 +17,9 @@ import { formatearPrecio } from '../../utils/precios';
   templateUrl: './gestion-carta.html',
 })
 export class GestionCarta {
+  /** Fotos de Unsplash para la portada. */
+  protected readonly fotos = FOTOS;
+
   readonly productos = signal<Producto[]>([]);
   readonly pagina = signal(0);
   readonly totalPaginas = signal(0);

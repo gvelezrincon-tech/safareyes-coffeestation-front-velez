@@ -8,13 +8,26 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
+  background: var(--cs-ink2);
 }
 
-svg {
-  position: absolute;
-  inset: 0;
+img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+:host-context(.glass-hover:hover) img {
+  transform: scale(1.05);
+}
+
+/* Velo cálido muy suave: luz ámbar arriba y verde abajo */
+.velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #e0901f1f, transparent 45%, #2f9e551a);
+  pointer-events: none;
 }
 
 .hoja {
@@ -23,5 +36,5 @@ svg {
   bottom: -1rem;
   width: 3.5rem;
   height: 6.5rem;
-  opacity: 0.6;
+  opacity: 0.8;
 }

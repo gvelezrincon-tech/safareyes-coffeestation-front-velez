@@ -1,0 +1,35 @@
+/* Tarjeta partida: foto a la izquierda (solo en pantallas grandes) y formulario a la derecha */
+.acceso {
+  display: flex;
+  overflow: hidden;
+  padding: 0;
+}
+
+.foto {
+  position: relative;
+  flex: 1 1 50%;
+  min-height: 34rem;
+  background-size: cover;
+  background-position: center;
+  align-items: flex-end;
+  padding: 2rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #1c2a22b3, transparent 55%);
+  }
+}
+
+.frase {
+  position: relative;
+  font-family: var(--cs-serif);
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: #fbf8f1;
+}
+
+.formulario {
+  flex: 1 1 50%;
+}

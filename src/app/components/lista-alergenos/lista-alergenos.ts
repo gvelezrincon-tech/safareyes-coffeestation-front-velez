@@ -22,20 +22,20 @@ export class ListaAlergenos {
   estilo(alergeno: string): EstiloAlergeno {
     const a = normalizarTexto(alergeno);
     if (a.includes('gluten') || a.includes('trigo'))
-      return { color: '#f2a541', icono: 'bi-flower1' };
+      return { color: '#e0901f', icono: 'bi-flower1' };
     if (a.includes('leche') || a.includes('lactosa'))
-      return { color: '#3fc1c9', icono: 'bi-droplet' };
+      return { color: '#1f8f96', icono: 'bi-droplet' };
     if (a.includes('frutos') || a.includes('cacahuete'))
-      return { color: '#c9824a', icono: 'bi-tree' };
-    if (a.includes('soja')) return { color: '#6bd68a', icono: 'bi-flower2' };
-    if (a.includes('huevo')) return { color: '#f1ead8', icono: 'bi-egg' };
+      return { color: '#a8612b', icono: 'bi-tree' };
+    if (a.includes('soja')) return { color: '#2f9e55', icono: 'bi-flower2' };
+    if (a.includes('huevo')) return { color: '#1c2a22', icono: 'bi-egg' };
     if (
       a.includes('pescado') ||
       a.includes('marisco') ||
       a.includes('crustaceo') ||
       a.includes('molusco')
     )
-      return { color: '#3fc1c9', icono: 'bi-water' };
-    return { color: '#d9b36a', icono: 'bi-exclamation-triangle' };
+      return { color: '#1f8f96', icono: 'bi-water' };
+    return { color: '#a07c34', icono: 'bi-exclamation-triangle' };
   }
 }
