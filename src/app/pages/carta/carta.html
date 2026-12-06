@@ -7,31 +7,47 @@
 
 <app-filtros-carta
   [categorias]="categorias()"
-  [alergenos]="alergenos()"
+  [alergenos]="alergenos"
   (cambiar)="aplicarFiltros($event)"
 />
 
-@if (cargando()) {
+@if (error()) {
+  <div class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <span
+      ><i class="bi bi-exclamation-triangle"></i> No se ha podido cargar la carta:
+      {{ error() }}</span
+    >
+    <button class="btn btn-outline-danger btn-sm" (click)="cargar()">
+      <i class="bi bi-arrow-clockwise"></i> Reintentar
+    </button>
+  </div>
+} @else if (cargando() && productos().length === 0) {
   <div class="text-center py-5">
     <div class="spinner-border" role="status"></div>
+    <p class="text-suave small mt-3 mb-0">Cargando la carta…</p>
   </div>
-} @else if (error()) {
-  <div class="alert alert-danger">{{ error() }}</div>
+} @else if (productos().length === 0) {
+  <app-estado-vacio
+    mensaje="Nada por aquí todavía"
+    pista="No hay productos que coincidan con los filtros. Prueba a quitar alguno."
+  />
 } @else {
-  @if (productos().length === 0) {
-    <app-estado-vacio
-      mensaje="Nada por aquí todavía"
-      pista="No hay productos que coincidan con los filtros. Prueba a quitar alguno."
-    />
-  } @else {
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
-      @for (producto of productos(); track producto.id) {
-        <div class="col slide-in">
-          <app-tarjeta-producto [producto]="producto" (anadir)="anadirAlCarrito($event)" />
-        </div>
-      }
-    </div>
-  }
+  <p class="text-suave small mb-3">
+    {{ totalProductos() }} {{ totalProductos() === 1 ? 'producto' : 'productos' }}
+    @if (cargando()) {
+      <span class="spinner-border spinner-border-sm ms-2" role="status"></span>
+    }
+  </p>
+  <div
+    class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 resultados"
+    [class.cargando]="cargando()"
+  >
+    @for (producto of productos(); track producto.id) {
+      <div class="col slide-in">
+        <app-tarjeta-producto [producto]="producto" (anadir)="anadirAlCarrito($event)" />
+      </div>
+    }
+  </div>
   <app-paginador
     [numero]="pagina()"
     [totalPaginas]="totalPaginas()"

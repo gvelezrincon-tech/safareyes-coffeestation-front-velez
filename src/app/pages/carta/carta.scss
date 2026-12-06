@@ -1,0 +1,9 @@
+/* Mientras llega la página nueva, los productos anteriores se quedan atenuados */
+.resultados {
+  transition: opacity 0.2s;
+
+  &.cargando {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

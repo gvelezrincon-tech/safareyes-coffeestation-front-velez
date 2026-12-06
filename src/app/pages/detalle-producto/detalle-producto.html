@@ -5,9 +5,15 @@
 @if (cargando()) {
   <div class="text-center py-5">
     <div class="spinner-border" role="status"></div>
+    <p class="text-suave small mt-3 mb-0">Cargando el producto…</p>
   </div>
 } @else if (error()) {
-  <div class="alert alert-danger">{{ error() }}</div>
+  <div class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <span><i class="bi bi-exclamation-triangle"></i> {{ error() }}</span>
+    <button class="btn btn-outline-danger btn-sm" (click)="cargar()">
+      <i class="bi bi-arrow-clockwise"></i> Reintentar
+    </button>
+  </div>
 } @else {
   @if (producto(); as p) {
     <div class="row g-5 align-items-start">
@@ -60,8 +66,8 @@
     </div>
   } @else {
     <app-estado-vacio
-      mensaje="Producto {{ id }}"
-      pista="Aquí aparecerá el producto cuando se conecte con la API."
+      mensaje="Este producto no está en la carta"
+      pista="Puede que se haya dado de baja o que el enlace no sea correcto."
     >
       <a routerLink="/carta" class="btn btn-outline-secondary">Volver a la carta</a>
     </app-estado-vacio>

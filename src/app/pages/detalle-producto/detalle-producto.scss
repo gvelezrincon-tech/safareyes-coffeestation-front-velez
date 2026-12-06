@@ -14,10 +14,13 @@
   inset: auto 1.5rem 1.5rem auto;
   padding: 0.4rem 1rem;
   border-radius: 999px;
-  background: #c94a5526;
+  z-index: 1;
+  background: #fffffff2;
   border: 1px solid #c94a5566;
   color: var(--cs-rose);
   font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -8px #1c2a2266;
 }
 
 .titulo {

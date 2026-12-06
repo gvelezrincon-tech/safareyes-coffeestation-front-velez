@@ -41,6 +41,19 @@ const FOTOS_POR_TIPO: Record<string, string[]> = {
   te: ['1544787219-7f47ccb76574', '1556679343-c7306c1976bc'],
   frio: ['1461023058943-07fcbe16d735', '1556679343-c7306c1976bc'],
   bolleria: ['1555507036-ab1f4038808a', '1517433670267-08bbd4be890f', '1519676867240-f03562e64548'],
+  bocadillo: [
+    '1528735602780-2552fd46c7af',
+    '1553909489-cd47e0907980',
+    '1481070414801-51fd732d7184',
+    '1539252554453-80ab65ce3586',
+  ],
+  saludable: [
+    '1546069901-ba9599a7e63c',
+    '1512621776951-a57141f2eefd',
+    '1490645935967-10de6ba17061',
+    '1525351484163-7529414344d8',
+  ],
+  zumo: ['1600271886742-f049cd451bba', '1613478223719-2ab802602423'],
   otro: ['1511920170033-f8396924c348', '1497935586351-b67a49e012bf'],
 };
 
@@ -48,8 +61,11 @@ const FOTOS_POR_TIPO: Record<string, string[]> = {
 export function tipoDeCategoria(categoria: string): string {
   const c = normalizarTexto(categoria);
   if (c.includes('cafe')) return 'cafe';
+  if (c.includes('bocadillo') || c.includes('sandwich')) return 'bocadillo';
+  if (c.includes('saludable') || c.includes('ensalada') || c.includes('bowl')) return 'saludable';
+  if (c.includes('zumo')) return 'zumo';
   if (c.includes('te') || c.includes('infusion')) return 'te';
-  if (c.includes('zumo') || c.includes('frio') || c.includes('bebida')) return 'frio';
+  if (c.includes('frio') || c.includes('bebida')) return 'frio';
   if (c.includes('bolleria') || c.includes('dulce') || c.includes('tarta')) return 'bolleria';
   return 'otro';
 }

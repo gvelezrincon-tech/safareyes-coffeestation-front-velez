@@ -53,22 +53,24 @@ de ejecución de tipo _npm_ con el script `start`, que es la que lanza la flecha
 
 ## La API y los datos
 
-El front **no usa datos simulados**: las vistas se conectan directamente a la API real. Mientras la API
-no esté levantada (o mientras una vista aún no esté conectada), las páginas muestran su estado vacío
-("Nada por aquí todavía", "Tu carrito está vacío"…), pero se puede navegar por todas.
+El front **no usa datos simulados**: las vistas piden los datos a la API real. Si la API no está
+levantada, las páginas muestran un aviso de error con un botón para reintentar, y las que aún no están
+conectadas muestran su estado vacío ("Tu carrito está vacío"…), pero se puede navegar por todas.
 
-La dirección de la API se configura en `src/environments/`:
+En desarrollo el front pide la API a su misma dirección (`/api/v1`) y el servidor de Angular la reenvía
+a `http://localhost:8081` gracias al proxy de `proxy.conf.json`. Así el navegador no bloquea las
+peticiones por CORS aunque la API no lo tenga configurado.
 
 ```ts
 // src/environments/environment.development.ts
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8081/api/v1',
+  apiUrl: '/api/v1',
 };
 ```
 
-Si la API corre en otra máquina o en otro puerto, basta con cambiar `apiUrl` ahí
-(y en `environment.ts` para la compilación de producción).
+Si la API corre en otra máquina o en otro puerto, se cambia el `target` de `proxy.conf.json`
+(y `apiUrl` en `environment.ts` para la compilación de producción).
 
 ### Levantar la API (repositorio del back)
 
@@ -93,11 +95,10 @@ La API está en el repositorio
 4. **Arrancar** la aplicación desde IntelliJ o con `./mvnw spring-boot:run` (en Windows `mvnw.cmd spring-boot:run`).
    La API queda en **http://localhost:8081/api/v1**. Se puede probar con la colección de Postman de `docs/postman`.
 
-Con la API arrancada en el puerto 8081 y el front en el 4200, el front ya puede pedirle los datos.
+Con la API arrancada en el puerto 8081 y el front con `npm start` en el 4200, la carta ya sale con los datos de la base.
 
-> **Pendiente en el back:** para que el navegador deje al front (puerto 4200) llamar a la API (puerto 8081)
-> la API tiene que permitir CORS para `http://localhost:4200`, y el inicio de sesión necesita el endpoint
-> `POST /api/v1/auth/login` con JWT. Las dos cosas se añaden en la etapa de conexión con la API.
+> **Pendiente en el back:** el inicio de sesión necesita el endpoint `POST /api/v1/auth/login` con JWT.
+> Para la versión de producción (sin el proxy de desarrollo) la API también tendrá que permitir CORS.
 
 ## Estructura
 
