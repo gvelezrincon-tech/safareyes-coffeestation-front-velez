@@ -11,21 +11,13 @@
   (cambiar)="aplicarFiltros($event)"
 />
 
-@if (error()) {
-  <div class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2">
-    <span
-      ><i class="bi bi-exclamation-triangle"></i> No se ha podido cargar la carta:
-      {{ error() }}</span
-    >
-    <button class="btn btn-outline-danger btn-sm" (click)="cargar()">
-      <i class="bi bi-arrow-clockwise"></i> Reintentar
-    </button>
-  </div>
+@if (error(); as mensaje) {
+  <app-aviso-error
+    [mensaje]="'No se ha podido cargar la carta: ' + mensaje"
+    (reintentar)="cargar()"
+  />
 } @else if (cargando() && productos().length === 0) {
-  <div class="text-center py-5">
-    <div class="spinner-border" role="status"></div>
-    <p class="text-suave small mt-3 mb-0">Cargando la carta…</p>
-  </div>
+  <app-cargando texto="Cargando la carta…" />
 } @else if (productos().length === 0) {
   <app-estado-vacio
     mensaje="Nada por aquí todavía"

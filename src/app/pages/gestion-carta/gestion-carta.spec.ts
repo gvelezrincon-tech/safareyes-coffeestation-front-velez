@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { GestionCarta } from './gestion-carta';
@@ -9,7 +11,7 @@ describe('GestionCarta', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [GestionCarta],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(GestionCarta);

@@ -5,78 +5,83 @@
   subtitulo="Marca lo que se ha agotado. Los clientes lo verán al momento en la carta."
 />
 
-@if (error()) {
-  <div class="alert alert-danger">{{ error() }}</div>
-}
-
-<div class="row g-4">
-  <div class="col-lg-4">
-    <section class="glass p-4">
-      <h2 class="h3 mb-3">Categorías</h2>
-      @for (categoria of categorias(); track categoria.id) {
-        <div class="fila">
-          <div>
-            <div>{{ categoria.nombre }}</div>
-            <small class="text-suave">{{ categoria.productosActivos }} productos activos</small>
-          </div>
-          <div class="form-check form-switch mb-0">
-            <input
-              class="form-check-input"
-              type="checkbox"
-              role="switch"
-              [checked]="categoria.disponible"
-              (change)="cambiarCategoria(categoria, $any($event.target).checked)"
-              [attr.aria-label]="'Disponible ' + categoria.nombre"
-            />
-          </div>
-        </div>
-      } @empty {
-        <p class="text-suave small mb-0">Sin categorías</p>
-      }
-      <p class="small text-brass mt-3 mb-0">
-        <i class="bi bi-info-circle"></i> Al apagar una categoría se agotan todos sus productos.
-      </p>
-    </section>
-  </div>
-
-  <div class="col-lg-8">
-    @if (productos().length === 0) {
-      <app-estado-vacio
-        mensaje="Sin productos"
-        pista="Aquí aparecerán los productos de la carta para marcarlos como agotados."
-      />
-    } @else {
+@if (error(); as mensaje) {
+  <app-aviso-error
+    [mensaje]="'No se ha podido cargar la disponibilidad: ' + mensaje"
+    (reintentar)="cargar()"
+  />
+} @else if (cargando()) {
+  <app-cargando texto="Cargando la carta…" />
+} @else {
+  <div class="row g-4">
+    <div class="col-lg-4">
       <section class="glass p-4">
-        <h2 class="h3 mb-3">Productos</h2>
-        @for (producto of productos(); track producto.id) {
-          <div class="fila" [class.apagado]="!producto.disponible">
+        <h2 class="h3 mb-3">Categorías</h2>
+        @for (categoria of categorias(); track categoria.id) {
+          <div class="fila">
             <div>
-              <div>{{ producto.nombre }}</div>
-              <small class="text-suave"
-                >{{ producto.categoria }} · {{ formatearPrecio(producto.precio) }}</small
-              >
+              <div>{{ categoria.nombre }}</div>
+              <small class="text-suave">{{ categoria.productosActivos }} productos activos</small>
             </div>
-            <div class="d-flex align-items-center gap-3">
-              <small
-                [class.text-bio]="producto.disponible"
-                [class.text-rose]="!producto.disponible"
-              >
-                {{ producto.disponible ? 'Disponible' : 'Agotado' }}
-              </small>
-              <div class="form-check form-switch mb-0">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  role="switch"
-                  [checked]="producto.disponible"
-                  (change)="cambiarProducto(producto, $any($event.target).checked)"
-                  [attr.aria-label]="'Disponible ' + producto.nombre"
-                />
+            <div class="form-check form-switch mb-0">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                [checked]="categoria.disponible"
+                (change)="cambiarCategoria(categoria, $any($event.target).checked)"
+                [attr.aria-label]="'Disponible ' + categoria.nombre"
+              />
+            </div>
+          </div>
+        } @empty {
+          <p class="text-suave small mb-0">Sin categorías</p>
+        }
+        <p class="small text-brass mt-3 mb-0">
+          <i class="bi bi-info-circle"></i> Al apagar una categoría se agotan todos sus productos.
+        </p>
+      </section>
+    </div>
+
+    <div class="col-lg-8">
+      @if (productos().length === 0) {
+        <app-estado-vacio
+          mensaje="Sin productos"
+          pista="Aquí aparecerán los productos de la carta para marcarlos como agotados."
+        />
+      } @else {
+        <section class="glass p-4">
+          <h2 class="h3 mb-3">Productos</h2>
+          @for (producto of productos(); track producto.id) {
+            <div class="fila" [class.apagado]="!producto.disponible">
+              <div>
+                <div>{{ producto.nombre }}</div>
+                <small class="text-suave"
+                  >{{ producto.categoria }} · {{ formatearPrecio(producto.precio) }}</small
+                >
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <small
+                  [class.text-bio]="producto.disponible"
+                  [class.text-rose]="!producto.disponible"
+                >
+                  {{ producto.disponible ? 'Disponible' : 'Agotado' }}
+                </small>
+                <div class="form-check form-switch mb-0">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    [checked]="producto.disponible"
+                    (change)="cambiarProducto(producto, $any($event.target).checked)"
+                    [attr.aria-label]="'Disponible ' + producto.nombre"
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        }
-      </section>
-    }
+          }
+        </section>
+      }
+    </div>
   </div>
-</div>
+}

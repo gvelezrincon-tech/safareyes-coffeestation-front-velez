@@ -20,12 +20,18 @@
   />
 </form>
 
-@if (cargando()) {
-  <div class="text-center py-5">
-    <div class="spinner-border" role="status"></div>
-  </div>
-} @else if (error()) {
-  <div class="alert alert-danger">{{ error() }}</div>
+@if (error(); as mensaje) {
+  <app-aviso-error
+    [mensaje]="'No se han podido cargar los productos: ' + mensaje"
+    (reintentar)="cargar()"
+  />
+} @else if (cargando() && productos().length === 0) {
+  <app-cargando texto="Cargando los productos…" />
+} @else if (productos().length === 0 && buscado()) {
+  <app-estado-vacio
+    mensaje="Sin resultados"
+    [pista]="'Ningún producto contiene «' + buscado() + '». Prueba con otro nombre.'"
+  />
 } @else if (productos().length === 0) {
   <app-estado-vacio
     mensaje="La carta está vacía"
@@ -34,6 +40,12 @@
     <a class="btn btn-cafe" routerLink="/admin/productos/nuevo">Nuevo producto</a>
   </app-estado-vacio>
 } @else {
+  <p class="text-suave small mb-3">
+    {{ totalProductos() }} {{ totalProductos() === 1 ? 'producto' : 'productos' }}
+    @if (cargando()) {
+      <span class="spinner-border spinner-border-sm ms-2" role="status"></span>
+    }
+  </p>
   <div class="glass p-2 table-responsive">
     <table class="table table-hover align-middle mb-0">
       <thead>

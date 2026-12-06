@@ -3,17 +3,9 @@
 >
 
 @if (cargando()) {
-  <div class="text-center py-5">
-    <div class="spinner-border" role="status"></div>
-    <p class="text-suave small mt-3 mb-0">Cargando el producto…</p>
-  </div>
-} @else if (error()) {
-  <div class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2">
-    <span><i class="bi bi-exclamation-triangle"></i> {{ error() }}</span>
-    <button class="btn btn-outline-danger btn-sm" (click)="cargar()">
-      <i class="bi bi-arrow-clockwise"></i> Reintentar
-    </button>
-  </div>
+  <app-cargando texto="Cargando el producto…" />
+} @else if (error(); as mensaje) {
+  <app-aviso-error [mensaje]="mensaje" (reintentar)="cargar()" />
 } @else {
   @if (producto(); as p) {
     <div class="row g-5 align-items-start">

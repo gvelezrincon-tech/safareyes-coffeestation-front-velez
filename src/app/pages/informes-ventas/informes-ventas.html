@@ -5,10 +5,6 @@
   subtitulo="Solo se cuentan los pedidos entregados."
 />
 
-@if (error()) {
-  <div class="alert alert-danger">{{ error() }}</div>
-}
-
 <!-- Ventas del día -->
 <section class="glass p-4 mb-4">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -19,7 +15,17 @@
     </form>
   </div>
   <div>
-    @if (ventas(); as v) {
+    @if (errorVentas(); as mensaje) {
+      <app-aviso-error [mensaje]="mensaje" (reintentar)="consultarVentas()" />
+    } @else if (cargandoVentas()) {
+      <app-cargando texto="Calculando las ventas…" />
+    } @else if (ventas()?.sinVentas) {
+      <app-estado-vacio
+        mensaje="Sin ventas ese día"
+        pista="No hay pedidos entregados en la fecha elegida. Prueba con otro día."
+        [conTarjeta]="false"
+      />
+    } @else if (ventas(); as v) {
       <div class="row row-cols-2 row-cols-md-5 g-3 text-center mb-3">
         <div class="col">
           <div class="dato">
@@ -113,10 +119,14 @@
     </form>
   </div>
   <div>
-    @if (ranking().length === 0) {
+    @if (errorRanking(); as mensaje) {
+      <app-aviso-error [mensaje]="mensaje" (reintentar)="consultarRanking()" />
+    } @else if (cargandoRanking()) {
+      <app-cargando texto="Calculando el ranking…" />
+    } @else if (!ranking()?.length) {
       <app-estado-vacio
-        mensaje="Sin ranking"
-        pista="Elige un periodo y pulsa «Ver» para ver los más vendidos."
+        mensaje="Sin ventas en el periodo"
+        pista="No hay pedidos entregados entre esas fechas. Prueba con un periodo más amplio."
         [conTarjeta]="false"
       />
     } @else {
@@ -130,7 +140,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (p of ranking(); track p.productoId) {
+          @for (p of ranking() ?? []; track p.productoId) {
             <tr>
               <td>
                 @if (p.enPodio) {

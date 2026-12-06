@@ -14,10 +14,20 @@ import { ProductoService } from '../../services/producto-service';
 import { ALERGENOS } from '../../utils/alergenos';
 import { mensajeDeError } from '../../utils/errores';
 import { FOTOS } from '../../utils/fotos';
+import { AvisoError } from '../../components/aviso-error/aviso-error';
+import { Cargando } from '../../components/cargando/cargando';
 
 /** Carta con filtros y paginación (endpoints 1 y 7). */
 @Component({
-  imports: [CabeceraPagina, FiltrosCarta, TarjetaProducto, Paginador, EstadoVacio],
+  imports: [
+    AvisoError,
+    Cargando,
+    CabeceraPagina,
+    FiltrosCarta,
+    TarjetaProducto,
+    Paginador,
+    EstadoVacio,
+  ],
   selector: 'app-carta',
   styleUrl: './carta.scss',
   templateUrl: './carta.html',

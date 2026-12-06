@@ -2,9 +2,16 @@
   [foto]="fotos.barra"
   antetitulo="Barra"
   titulo="Tablero de pedidos"
-  subtitulo="Los pedidos de hoy, de izquierda a derecha según avanzan."
+  subtitulo="Los pedidos del día, de izquierda a derecha según avanzan."
 >
   <div class="d-flex flex-wrap align-items-center gap-2">
+    <input
+      type="date"
+      class="form-control form-control-sm w-auto"
+      aria-label="Día del tablero"
+      [ngModel]="fecha()"
+      (ngModelChange)="cambiarFecha($event)"
+    />
     <span class="vivo small">
       <span class="punto-vivo"></span>
       @if (ultimaActualizacion(); as hora) {
@@ -13,7 +20,7 @@
         Sin actualizar
       }
     </span>
-    <button class="btn btn-outline-secondary btn-sm" (click)="actualizar()">
+    <button class="btn btn-outline-secondary btn-sm" [disabled]="cargando()" (click)="actualizar()">
       <i class="bi bi-arrow-clockwise"></i> Actualizar
     </button>
     <a class="btn btn-outline-secondary btn-sm" routerLink="/barra/disponibilidad"
@@ -25,8 +32,20 @@
   </div>
 </app-cabecera-pagina>
 
-@if (error()) {
-  <div class="alert alert-danger">{{ error() }}</div>
+@if (error(); as mensaje) {
+  <app-aviso-error
+    [mensaje]="'No se han podido cargar los pedidos: ' + mensaje"
+    (reintentar)="actualizar()"
+  />
+}
+
+@if (!esHoy()) {
+  <p class="text-suave small">
+    <i class="bi bi-calendar-event"></i> Estás viendo los pedidos del {{ fechaLegible() }}.
+    <button class="btn btn-link btn-sm p-0 align-baseline" (click)="cambiarFecha('')">
+      Volver a hoy
+    </button>
+  </p>
 }
 
 <div class="row g-4">

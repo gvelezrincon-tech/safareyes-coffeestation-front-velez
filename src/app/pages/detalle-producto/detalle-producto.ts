@@ -8,10 +8,12 @@ import { Separador } from '../../components/separador/separador';
 import { Producto } from '../../models/producto';
 import { ProductoService } from '../../services/producto-service';
 import { mensajeDeError } from '../../utils/errores';
+import { AvisoError } from '../../components/aviso-error/aviso-error';
+import { Cargando } from '../../components/cargando/cargando';
 
 /** Detalle de un producto con sus alérgenos (endpoint 2: GET /productos/{id}). */
 @Component({
-  imports: [RouterLink, ArteProducto, EstadoVacio, ListaAlergenos, Separador],
+  imports: [AvisoError, Cargando, RouterLink, ArteProducto, EstadoVacio, ListaAlergenos, Separador],
   selector: 'app-detalle-producto',
   styleUrl: './detalle-producto.scss',
   templateUrl: './detalle-producto.html',

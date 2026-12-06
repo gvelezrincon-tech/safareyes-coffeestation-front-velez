@@ -3,11 +3,9 @@
 >
 
 @if (cargando()) {
-  <div class="text-center py-5">
-    <div class="spinner-border" role="status"></div>
-  </div>
-} @else if (error()) {
-  <div class="alert alert-danger">{{ error() }}</div>
+  <app-cargando texto="Cargando el pedido…" />
+} @else if (error(); as mensaje) {
+  <app-aviso-error [mensaje]="mensaje" (reintentar)="cargar()" />
 } @else {
   @if (pedido(); as p) {
     <div class="row g-4">
@@ -42,9 +40,22 @@
               <span>{{ formatearPrecio(linea.importe) }}</span>
             </div>
           }
-          <div class="d-flex justify-content-between align-items-baseline pt-3 mt-2 total">
-            <span>Total</span>
-            <span class="serif fs-2 text-amber">{{ formatearPrecio(p.total) }}</span>
+          <div class="total pt-3 mt-2">
+            @if (p.tieneDescuento) {
+              <div class="d-flex justify-content-between small">
+                <span>Subtotal</span><span>{{ formatearPrecio(p.subtotal) }}</span>
+              </div>
+              <div class="d-flex justify-content-between small text-bio">
+                <span>Descuento</span><span>-{{ formatearPrecio(p.descuento) }}</span>
+              </div>
+            }
+            <div class="small text-suave">
+              Base {{ formatearPrecio(p.base) }} · IVA {{ formatearPrecio(p.iva) }}
+            </div>
+            <div class="d-flex justify-content-between align-items-baseline pt-2">
+              <span>Total</span>
+              <span class="serif fs-2 text-amber">{{ formatearPrecio(p.total) }}</span>
+            </div>
           </div>
           @if (p.cancelable) {
             <button class="btn btn-outline-danger w-100 mt-4" (click)="cancelar()">
@@ -56,8 +67,10 @@
     </div>
   } @else {
     <app-estado-vacio
-      mensaje="Pedido {{ id }}"
-      pista="Aquí aparecerá el seguimiento del pedido cuando se conecte con la API."
-    />
+      mensaje="Este pedido no existe"
+      pista="Revisa el enlace o vuelve a la lista de tus pedidos."
+    >
+      <a routerLink="/mis-pedidos" class="btn btn-outline-secondary">Mis pedidos</a>
+    </app-estado-vacio>
   }
 }

@@ -1,0 +1,9 @@
+<div
+  class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2"
+  role="alert"
+>
+  <span><i class="bi bi-exclamation-triangle"></i> {{ mensaje() }}</span>
+  <button class="btn btn-outline-danger btn-sm" (click)="reintentar.emit()">
+    <i class="bi bi-arrow-clockwise"></i> Reintentar
+  </button>
+</div>
