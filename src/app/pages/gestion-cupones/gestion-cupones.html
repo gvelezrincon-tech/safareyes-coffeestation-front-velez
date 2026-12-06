@@ -8,7 +8,12 @@
 <div class="row g-4">
   <!-- Alta de cupón -->
   <div class="col-lg-7">
-    <form class="glass p-4 d-flex flex-column" #formulario="ngForm" (ngSubmit)="crear()">
+    <form
+      class="glass p-4 d-flex flex-column"
+      #formulario="ngForm"
+      novalidate
+      (ngSubmit)="crear(formulario)"
+    >
       <h2 class="h3 mb-3">Nuevo cupón</h2>
       <div class="row g-3">
         <div class="col-md-6">
@@ -21,10 +26,13 @@
             minlength="4"
             maxlength="20"
             placeholder="CAFE-10"
+            #codigo="ngModel"
             [(ngModel)]="datos.codigo"
-            [class.is-invalid]="erroresCampos()['codigo']"
+            [class.is-invalid]="(codigo.touched && !codigoValido()) || erroresCampos()['codigo']"
           />
-          <div class="invalid-feedback">{{ erroresCampos()['codigo'] }}</div>
+          <div class="invalid-feedback">
+            {{ erroresCampos()['codigo'] ?? 'De 4 a 20 letras, números y guiones (CAFE-10)' }}
+          </div>
         </div>
         <div class="col-md-3">
           <label for="tipo" class="form-label">Tipo *</label>
@@ -35,7 +43,7 @@
         </div>
         <div class="col-md-3">
           <label for="valor" class="form-label">Valor *</label>
-          <div class="input-group">
+          <div class="input-group has-validation">
             <input
               id="valor"
               name="valor"
@@ -44,9 +52,17 @@
               step="0.01"
               class="form-control"
               required
+              #valor="ngModel"
               [(ngModel)]="datos.valor"
+              [class.is-invalid]="(valor.touched && !valorValido()) || erroresCampos()['valor']"
             />
             <span class="input-group-text">{{ datos.tipo === 'PORCENTAJE' ? '%' : '€' }}</span>
+            <div class="invalid-feedback">
+              {{
+                erroresCampos()['valor'] ??
+                  (datos.tipo === 'PORCENTAJE' ? 'Entre 0,01 y 100' : 'Mayor que 0')
+              }}
+            </div>
           </div>
         </div>
         <div class="col-md-6">
@@ -58,7 +74,9 @@
             class="form-control"
             required
             [(ngModel)]="datos.fechaInicio"
+            [class.is-invalid]="erroresCampos()['fechaInicio']"
           />
+          <div class="invalid-feedback">{{ erroresCampos()['fechaInicio'] }}</div>
         </div>
         <div class="col-md-6">
           <label for="fin" class="form-label">Válido hasta *</label>
@@ -68,8 +86,13 @@
             type="datetime-local"
             class="form-control"
             required
+            #fin="ngModel"
             [(ngModel)]="datos.fechaFin"
+            [class.is-invalid]="(fin.touched && !fechasValidas()) || erroresCampos()['fechaFin']"
           />
+          <div class="invalid-feedback">
+            {{ erroresCampos()['fechaFin'] ?? 'Tiene que ser posterior a la fecha de inicio' }}
+          </div>
         </div>
         <div class="col-md-4">
           <label for="usos" class="form-label">Usos máximos *</label>
@@ -80,8 +103,13 @@
             min="1"
             class="form-control"
             required
+            #usos="ngModel"
             [(ngModel)]="datos.maxUsos"
+            [class.is-invalid]="
+              (usos.touched && !(datos.maxUsos >= 1)) || erroresCampos()['maxUsos']
+            "
           />
+          <div class="invalid-feedback">{{ erroresCampos()['maxUsos'] ?? 'Al menos 1 uso' }}</div>
         </div>
         <div class="col-md-4">
           <label for="minimo" class="form-label">Importe mínimo</label>
@@ -93,7 +121,9 @@
             step="0.01"
             class="form-control"
             [(ngModel)]="datos.importeMinimo"
+            [class.is-invalid]="erroresCampos()['importeMinimo']"
           />
+          <div class="invalid-feedback">{{ erroresCampos()['importeMinimo'] }}</div>
         </div>
         <div class="col-md-4">
           <label for="cliente" class="form-label"
@@ -106,18 +136,28 @@
             min="1"
             class="form-control"
             [(ngModel)]="datos.clienteId"
+            [class.is-invalid]="erroresCampos()['clienteId']"
           />
+          <div class="invalid-feedback">{{ erroresCampos()['clienteId'] }}</div>
         </div>
       </div>
 
-      @if (error()) {
-        <div class="alert alert-danger mt-3 mb-0">{{ error() }}</div>
+      @if (error(); as mensaje) {
+        <div class="alert alert-danger mt-3 mb-0">
+          <i class="bi bi-exclamation-triangle-fill"></i> {{ mensaje }}
+        </div>
       }
-      <button
-        type="submit"
-        class="btn btn-cafe mt-3 align-self-start"
-        [disabled]="formulario.invalid || guardando()"
-      >
+      @if (creado(); as c) {
+        <div class="alert alert-success mt-3 mb-0">
+          <i class="bi bi-check-circle-fill"></i> Cupón <strong>{{ c.codigo }}</strong> creado ({{
+            c.descripcion
+          }}).
+        </div>
+      }
+      <button type="submit" class="btn btn-cafe mt-3 align-self-start" [disabled]="guardando()">
+        @if (guardando()) {
+          <span class="spinner-border spinner-border-sm"></span>
+        }
         Crear cupón
       </button>
     </form>
@@ -152,9 +192,19 @@
           </div>
         </div>
       </div>
-      <button type="submit" class="btn btn-outline-secondary mt-2 align-self-start">
+      <button
+        type="submit"
+        class="btn btn-outline-secondary mt-2 align-self-start"
+        [disabled]="comprobando() || !codigoPrueba.trim()"
+      >
+        @if (comprobando()) {
+          <span class="spinner-border spinner-border-sm"></span>
+        }
         Comprobar
       </button>
+      @if (errorComprobar(); as mensaje) {
+        <div class="alert alert-danger mt-3 mb-0">{{ mensaje }}</div>
+      }
       @if (resultado(); as r) {
         <div
           class="alert mt-3 mb-0"
@@ -163,7 +213,7 @@
         >
           {{ r.mensaje }}
           @if (r.valido) {
-            · Descuento: {{ r.descuento }} €
+            · Descuento: {{ formatearPrecio(r.descuento) }}
           }
         </div>
       }

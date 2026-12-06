@@ -3,12 +3,12 @@ import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Page } from '../models/dto/page';
-import { ProductoDTO } from '../models/dto/producto-dto';
+import { ProductoDTO, ProductoRequest } from '../models/dto/producto-dto';
 import { FiltrosCarta } from '../models/filtros-carta';
 import { Pagina } from '../models/pagina';
 import { Producto } from '../models/producto';
 
-/** Productos de la carta (endpoints 1 y 2 de la API). */
+/** Productos de la carta (endpoints 1 a 6 de la API). */
 @Injectable({ providedIn: 'root' })
 export class ProductoService {
   private readonly http = inject(HttpClient);
@@ -33,5 +33,10 @@ export class ProductoService {
   /** Un producto por su id (GET /productos/{id}). */
   obtener(id: number): Observable<Producto> {
     return this.http.get<ProductoDTO>(`${this.url}/${id}`).pipe(map(Producto.desdeDto));
+  }
+
+  /** Da de alta un producto nuevo (POST /productos). Devuelve el producto creado, ya con su id. */
+  crear(datos: ProductoRequest): Observable<Producto> {
+    return this.http.post<ProductoDTO>(this.url, datos).pipe(map(Producto.desdeDto));
   }
 }
