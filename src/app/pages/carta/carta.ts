@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { Aviso, Notificacion } from '../../components/notificacion/notificacion';
 import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { FiltrosCarta } from '../../components/filtros-carta/filtros-carta';
@@ -9,6 +10,7 @@ import { TarjetaProducto } from '../../components/tarjeta-producto/tarjeta-produ
 import { Categoria } from '../../models/categoria';
 import { FiltrosCarta as Filtros } from '../../models/filtros-carta';
 import { Producto } from '../../models/producto';
+import { CarritoService } from '../../services/carrito-service';
 import { CategoriaService } from '../../services/categoria-service';
 import { ProductoService } from '../../services/producto-service';
 import { ALERGENOS } from '../../utils/alergenos';
@@ -27,6 +29,7 @@ import { Cargando } from '../../components/cargando/cargando';
     TarjetaProducto,
     Paginador,
     EstadoVacio,
+    Notificacion,
   ],
   selector: 'app-carta',
   styleUrl: './carta.scss',
@@ -35,6 +38,7 @@ import { Cargando } from '../../components/cargando/cargando';
 export class Carta implements OnInit {
   private readonly productoService = inject(ProductoService);
   private readonly categoriaService = inject(CategoriaService);
+  private readonly carritoService = inject(CarritoService);
 
   /** Fotos de Unsplash para la portada. */
   protected readonly fotos = FOTOS;
@@ -48,6 +52,9 @@ export class Carta implements OnInit {
   readonly totalProductos = signal(0);
   readonly cargando = signal(false);
   readonly error = signal<string | null>(null);
+  /** Aviso flotante tras añadir algo al carrito. */
+  readonly aviso = signal<Aviso | null>(null);
+  private temporizador?: ReturnType<typeof setTimeout>;
 
   /** Petición en curso: si cambian los filtros antes de que responda, se cancela. */
   private peticion?: Subscription;
@@ -94,8 +101,20 @@ export class Carta implements OnInit {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /** Añade una unidad del producto al carrito y avisa (o explica por qué no se ha podido). */
   anadirAlCarrito(producto: Producto): void {
-    // siguiente etapa: CarritoService.agregar(producto)
-    console.log('Añadir al carrito:', producto.nombre);
+    const error = this.carritoService.agregar(producto);
+    this.mostrarAviso(
+      error
+        ? { tipo: 'error', texto: error }
+        : { tipo: 'exito', texto: `${producto.nombre} añadido al carrito` },
+    );
+  }
+
+  /** Muestra el aviso unos segundos y lo quita solo. */
+  private mostrarAviso(aviso: Aviso): void {
+    clearTimeout(this.temporizador);
+    this.aviso.set(aviso);
+    this.temporizador = setTimeout(() => this.aviso.set(null), 3000);
   }
 }

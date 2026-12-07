@@ -15,6 +15,9 @@
 } @else {
   <div class="row g-4">
     <div class="col-lg-8 d-flex flex-column gap-3">
+      @if (errorLinea(); as mensaje) {
+        <div class="alert alert-warning mb-0">{{ mensaje }}</div>
+      }
       @for (linea of lineas(); track linea.producto.id) {
         <app-linea-carrito
           class="slide-in"
@@ -40,7 +43,12 @@
               placeholder="CAFE-10"
               [(ngModel)]="codigoCupon"
             />
-            <button class="btn btn-outline-secondary" type="submit">Aplicar</button>
+            <button class="btn btn-outline-secondary" type="submit" [disabled]="validandoCupon()">
+              @if (validandoCupon()) {
+                <span class="spinner-border spinner-border-sm"></span>
+              }
+              Aplicar
+            </button>
           </div>
           @if (cupon(); as c) {
             <div class="small mt-2" [class.text-bio]="c.valido" [class.text-rose]="!c.valido">
@@ -60,8 +68,12 @@
             name="dni"
             class="form-control"
             placeholder="12345678Z"
-            [(ngModel)]="dniSocio"
+            [ngModel]="dniSocio()"
+            (ngModelChange)="dniSocio.set($event)"
+            [class.is-invalid]="dniIncorrecto()"
+            [class.is-valid]="dniValido()"
           />
+          <div class="invalid-feedback">8 números y la letra correcta (12345678Z)</div>
           <div class="form-text text-suave">
             10 % de descuento. No se acumula con el cupón: se aplica el mayor.
           </div>
@@ -74,7 +86,7 @@
             <dd>{{ formatearPrecio(subtotal()) }}</dd>
           </div>
           <div class="text-bio">
-            <dt>Descuento</dt>
+            <dt>Descuento <span class="small text-suave">(lo confirma el servidor)</span></dt>
             <dd>-{{ formatearPrecio(descuento()) }}</dd>
           </div>
           <div class="text-suave small">
@@ -91,12 +103,14 @@
           </div>
         </dl>
 
-        @if (error()) {
-          <div class="alert alert-danger mt-3 mb-0">{{ error() }}</div>
+        @if (error(); as mensaje) {
+          <div class="alert alert-danger mt-3 mb-0">
+            <i class="bi bi-exclamation-triangle-fill"></i> {{ mensaje }}
+          </div>
         }
         <button
           class="btn btn-cafe btn-lg w-100 mt-4"
-          [disabled]="enviando()"
+          [disabled]="enviando() || dniIncorrecto()"
           (click)="hacerPedido()"
         >
           @if (enviando()) {

@@ -30,6 +30,23 @@
 
 .btn-icono {
   padding: 0.5rem;
+
+  .contador {
+    position: absolute;
+    top: -0.1rem;
+    right: -0.25rem;
+    min-width: 1.15rem;
+    height: 1.15rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--cs-amber);
+    color: #1c2a22;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.15rem;
+    text-align: center;
+  }
+
   color: rgba(241, 234, 216, 0.8);
   transition: color 0.2s;
 

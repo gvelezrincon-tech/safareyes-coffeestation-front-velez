@@ -30,6 +30,8 @@ export class SeguimientoPedido implements OnInit {
   readonly pedido = signal<Pedido | null>(null);
   readonly cargando = signal(false);
   readonly error = signal<string | null>(null);
+  readonly cancelando = signal(false);
+  readonly errorCancelar = signal<string | null>(null);
 
   /** Pasos del camino normal del pedido, para pintar el progreso. */
   readonly pasos: Estado[] = ['PENDIENTE', 'EN_PREPARACION', 'LISTO', 'ENTREGADO'];
@@ -67,7 +69,23 @@ export class SeguimientoPedido implements OnInit {
     return p !== null && this.pasos.indexOf(p.estado) >= this.pasos.indexOf(paso);
   }
 
+  /** Cancela el pedido (solo se puede mientras está pendiente) y muestra el nuevo estado. */
   cancelar(): void {
-    // siguiente etapa: PedidoService.cambiarEstado(id, 'CANCELADO')
+    const pedido = this.pedido();
+    if (!pedido || !confirm('¿Seguro que quieres cancelar el pedido?')) {
+      return;
+    }
+    this.cancelando.set(true);
+    this.errorCancelar.set(null);
+    this.pedidoService.cambiarEstado(pedido.id, 'CANCELADO').subscribe({
+      next: (actualizado) => {
+        this.pedido.set(actualizado);
+        this.cancelando.set(false);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.errorCancelar.set(mensajeDeError(err));
+        this.cancelando.set(false);
+      },
+    });
   }
 }

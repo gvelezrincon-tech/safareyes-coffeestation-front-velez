@@ -39,6 +39,18 @@
   />
 }
 
+@if (errorCambio(); as mensaje) {
+  <div class="alert alert-danger alert-dismissible">
+    {{ mensaje }}
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Cerrar"
+      (click)="errorCambio.set(null)"
+    ></button>
+  </div>
+}
+
 @if (!esHoy()) {
   <p class="text-suave small">
     <i class="bi bi-calendar-event"></i> Estás viendo los pedidos del {{ fechaLegible() }}.
@@ -61,6 +73,7 @@
             <app-tarjeta-pedido
               class="slide-in"
               [pedido]="pedido"
+              [ocupado]="cambiando().includes(pedido.id)"
               (avanzar)="avanzar($event)"
               (cancelar)="cancelar($event)"
             />

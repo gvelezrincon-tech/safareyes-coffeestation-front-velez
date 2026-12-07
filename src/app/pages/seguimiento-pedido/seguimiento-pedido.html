@@ -58,9 +58,19 @@
             </div>
           </div>
           @if (p.cancelable) {
-            <button class="btn btn-outline-danger w-100 mt-4" (click)="cancelar()">
+            <button
+              class="btn btn-outline-danger w-100 mt-4"
+              [disabled]="cancelando()"
+              (click)="cancelar()"
+            >
+              @if (cancelando()) {
+                <span class="spinner-border spinner-border-sm"></span>
+              }
               Cancelar pedido
             </button>
+          }
+          @if (errorCancelar(); as mensaje) {
+            <div class="alert alert-danger mt-3 mb-0">{{ mensaje }}</div>
           }
         </section>
       </div>

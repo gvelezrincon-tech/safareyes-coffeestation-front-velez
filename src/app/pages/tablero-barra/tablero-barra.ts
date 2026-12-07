@@ -36,6 +36,10 @@ export class TableroBarra implements OnInit {
   readonly ultimaActualizacion = signal<Date | null>(null);
   readonly cargando = signal(false);
   readonly error = signal<string | null>(null);
+  /** Error al cambiar el estado de un pedido (no tapa el tablero). */
+  readonly errorCambio = signal<string | null>(null);
+  /** ids de los pedidos que están esperando a la API. */
+  readonly cambiando = signal<number[]>([]);
 
   /** Columnas del tablero: solo los estados en los que hay trabajo que hacer. */
   readonly columnas: Estado[] = ['PENDIENTE', 'EN_PREPARACION', 'LISTO'];
@@ -56,12 +60,39 @@ export class TableroBarra implements OnInit {
     return COLOR_ESTADO[estado];
   }
 
+  /** Pasa el pedido al siguiente estado: PENDIENTE → EN_PREPARACION → LISTO → ENTREGADO. */
   avanzar(pedido: Pedido): void {
-    // siguiente etapa: PedidoService.cambiarEstado(pedido.id, pedido.siguienteEstado)
+    if (pedido.siguienteEstado) {
+      this.cambiarEstado(pedido, pedido.siguienteEstado);
+    }
   }
 
+  /** Cancela un pedido pendiente, tras confirmarlo. */
   cancelar(pedido: Pedido): void {
-    // siguiente etapa: PedidoService.cambiarEstado(pedido.id, 'CANCELADO')
+    if (confirm(`¿Cancelar el pedido con turno #${pedido.numeroTurno}?`)) {
+      this.cambiarEstado(pedido, 'CANCELADO');
+    }
+  }
+
+  /**
+   * Pide a la API el cambio de estado y sustituye el pedido en el array por el que devuelve.
+   * Así la tarjeta salta de columna sin volver a cargar todo el tablero.
+   */
+  private cambiarEstado(pedido: Pedido, estado: Estado): void {
+    this.cambiando.update((ids) => [...ids, pedido.id]);
+    this.errorCambio.set(null);
+    this.pedidoService.cambiarEstado(pedido.id, estado).subscribe({
+      next: (actualizado) => {
+        this.pedidos.update((lista) =>
+          lista.map((p) => (p.id === actualizado.id ? actualizado : p)),
+        );
+        this.cambiando.update((ids) => ids.filter((id) => id !== pedido.id));
+      },
+      error: (err: HttpErrorResponse) => {
+        this.errorCambio.set(`Turno #${pedido.numeroTurno}: ${mensajeDeError(err)}`);
+        this.cambiando.update((ids) => ids.filter((id) => id !== pedido.id));
+      },
+    });
   }
 
   ngOnInit(): void {

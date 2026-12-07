@@ -3,7 +3,12 @@ import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Page } from '../models/dto/page';
-import { EstadoPedido, PedidoDTO } from '../models/dto/pedido-dto';
+import {
+  EstadoPedido,
+  EstadoPedidoRequest,
+  PedidoDTO,
+  PedidoRequest,
+} from '../models/dto/pedido-dto';
 import { Pagina } from '../models/pagina';
 import { Pedido } from '../models/pedido';
 
@@ -13,7 +18,7 @@ export interface FiltrosPedidos {
   fecha?: string; // yyyy-MM-dd
 }
 
-/** Pedidos (endpoints 10 y 11 de la API). */
+/** Pedidos (endpoints 9 a 12 de la API). */
 @Injectable({ providedIn: 'root' })
 export class PedidoService {
   private readonly http = inject(HttpClient);
@@ -38,5 +43,24 @@ export class PedidoService {
   /** Un pedido con sus líneas por su id (GET /pedidos/{id}). */
   obtener(id: number): Observable<Pedido> {
     return this.http.get<PedidoDTO>(`${this.url}/${id}`).pipe(map(Pedido.desdeDto));
+  }
+
+  /**
+   * Crea un pedido con las líneas del carrito (POST /pedidos).
+   * La API calcula los importes, aplica el descuento y le da el número de turno.
+   */
+  crear(datos: PedidoRequest): Observable<Pedido> {
+    return this.http.post<PedidoDTO>(this.url, datos).pipe(map(Pedido.desdeDto));
+  }
+
+  /**
+   * Cambia el estado de un pedido (PATCH /pedidos/{id}/estado).
+   * La API responde 422 si el salto no está permitido (RN-08).
+   */
+  cambiarEstado(id: number, estado: EstadoPedido): Observable<Pedido> {
+    const cuerpo: EstadoPedidoRequest = { estado };
+    return this.http
+      .patch<PedidoDTO>(`${this.url}/${id}/estado`, cuerpo)
+      .pipe(map(Pedido.desdeDto));
   }
 }

@@ -18,12 +18,17 @@
   </ul>
   @if (pedido().siguienteEstado) {
     <div class="d-flex gap-2 mt-3">
-      <button class="btn btn-verde btn-sm flex-grow-1" (click)="avanzar.emit(pedido())">
+      <button
+        class="btn btn-verde btn-sm flex-grow-1"
+        [disabled]="ocupado()"
+        (click)="avanzar.emit(pedido())"
+      >
         {{ textoAvanzar() }} <i class="bi bi-arrow-right"></i>
       </button>
       @if (pedido().cancelable) {
         <button
           class="btn btn-outline-danger btn-sm px-3"
+          [disabled]="ocupado()"
           (click)="cancelar.emit(pedido())"
           aria-label="Cancelar"
         >

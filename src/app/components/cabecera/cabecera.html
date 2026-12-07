@@ -78,9 +78,15 @@
 
         <!-- Carrito y sesión -->
         <div class="d-flex align-items-center gap-2 pb-3 pb-lg-0">
-          <a class="btn-icono" routerLink="/carrito" aria-label="Carrito"
-            ><i class="bi bi-cart3 fs-5"></i
-          ></a>
+          <a
+            class="btn-icono position-relative"
+            routerLink="/carrito"
+            [attr.aria-label]="'Carrito, ' + carrito.totalUnidades() + ' productos'"
+            ><i class="bi bi-cart3 fs-5"></i>
+            @if (carrito.totalUnidades() > 0) {
+              <span class="contador">{{ carrito.totalUnidades() }}</span>
+            }
+          </a>
           <a class="btn btn-outline-secondary btn-sm" routerLink="/login">Entrar</a>
           <a class="btn btn-cafe btn-sm" routerLink="/registro">Registro</a>
         </div>

@@ -1,0 +1,28 @@
+.notificacion {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1080;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: min(26rem, calc(100vw - 3rem));
+  padding: 0.85rem 1.2rem;
+  border-radius: 0.9rem;
+  background: #1c2a22;
+  color: #f1ead8;
+  box-shadow: 0 10px 30px rgba(28, 42, 34, 0.25);
+
+  .bi {
+    color: #6fd08c;
+  }
+
+  &.error .bi {
+    color: #ff8f8f;
+  }
+
+  a {
+    color: #f3b34c;
+    font-weight: 600;
+  }
+}

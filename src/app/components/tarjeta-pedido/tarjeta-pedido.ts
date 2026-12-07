@@ -17,6 +17,8 @@ const TEXTO_AVANZAR: Record<string, string> = {
 })
 export class TarjetaPedido {
   readonly pedido = input.required<Pedido>();
+  /** true mientras se espera a la API: desactiva los botones. */
+  readonly ocupado = input(false);
 
   /** Avisa de que se quiere pasar el pedido a su siguiente estado. */
   readonly avanzar = output<Pedido>();

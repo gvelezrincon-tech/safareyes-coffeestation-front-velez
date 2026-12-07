@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { CarritoService } from '../../services/carrito-service';
 import { Logo } from '../logo/logo';
 
 /** Enlace del menú. */
@@ -20,6 +21,9 @@ interface EnlaceMenu {
   templateUrl: './cabecera.html',
 })
 export class Cabecera {
+  /** Para mostrar cuántas unidades hay en el carrito junto al icono. */
+  protected readonly carrito = inject(CarritoService);
+
   readonly cliente: EnlaceMenu[] = [
     { texto: 'Carta', ruta: '/carta' },
     { texto: 'Mis pedidos', ruta: '/mis-pedidos' },
