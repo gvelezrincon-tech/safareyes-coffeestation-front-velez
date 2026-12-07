@@ -20,6 +20,12 @@
         Sin actualizar
       }
     </span>
+    <span
+      class="small text-suave"
+      [title]="'El tablero se actualiza solo cada ' + segundosDelDuende + ' segundos'"
+    >
+      Se actualiza en {{ segundosParaElDuende() }} s
+    </span>
     <button class="btn btn-outline-secondary btn-sm" [disabled]="cargando()" (click)="actualizar()">
       <i class="bi bi-arrow-clockwise"></i> Actualizar
     </button>

@@ -1,7 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { interval } from 'rxjs';
 import { AvisoError } from '../../components/aviso-error/aviso-error';
 import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { COLOR_ESTADO, EstadoPedido } from '../../components/estado-pedido/estado-pedido';
@@ -15,8 +17,17 @@ import { agruparPorEstado } from '../../utils/pedidos';
 import { FOTOS } from '../../utils/fotos';
 
 /**
+ * Cada cuántos segundos pasa el duende de la barra a mirar si hay pedidos nuevos.
+ * Es un duende currante pero no hiperactivo: con 15 s le da tiempo a tomarse un café entre vuelta y vuelta.
+ */
+const SEGUNDOS_DEL_DUENDE = 15;
+
+/**
  * Tablero de barra: los pedidos del día en columnas por estado (endpoints 11 y 12).
  * Por defecto muestra los de hoy; se puede elegir otro día para consultarlo.
+ *
+ * Es la pantalla destacada del caso, así que se actualiza sola: un duende (un interval de RxJS)
+ * vuelve a pedir los pedidos a la API cada SEGUNDOS_DEL_DUENDE segundos, sin recargar la página.
  */
 @Component({
   imports: [FormsModule, RouterLink, AvisoError, CabeceraPagina, EstadoPedido, TarjetaPedido],
@@ -26,6 +37,7 @@ import { FOTOS } from '../../utils/fotos';
 })
 export class TableroBarra implements OnInit {
   private readonly pedidoService = inject(PedidoService);
+  private readonly destroyRef = inject(DestroyRef);
 
   /** Fotos de Unsplash para la portada. */
   protected readonly fotos = FOTOS;
@@ -34,6 +46,9 @@ export class TableroBarra implements OnInit {
   readonly fecha = signal(fechaIso());
   readonly pedidos = signal<Pedido[]>([]);
   readonly ultimaActualizacion = signal<Date | null>(null);
+  /** Segundos que le quedan al duende para su próxima vuelta (se ve en la cabecera). */
+  readonly segundosParaElDuende = signal(SEGUNDOS_DEL_DUENDE);
+  protected readonly segundosDelDuende = SEGUNDOS_DEL_DUENDE;
   readonly cargando = signal(false);
   readonly error = signal<string | null>(null);
   /** Error al cambiar el estado de un pedido (no tapa el tablero). */
@@ -97,10 +112,46 @@ export class TableroBarra implements OnInit {
 
   ngOnInit(): void {
     this.actualizar();
+    this.despertarAlDuende();
+  }
+
+  /**
+   * Pone al duende a trabajar: un interval que hace tic cada segundo y va descontando.
+   * Cuando la cuenta llega a 0, el duende recarga el tablero y vuelve a empezar.
+   * takeUntilDestroyed lo manda a dormir al salir de la página (si no, seguiría pidiendo
+   * pedidos aunque ya nadie mire el tablero, y eso no se le hace a un duende).
+   */
+  private despertarAlDuende(): void {
+    interval(1000)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        const quedan = this.segundosParaElDuende() - 1;
+        if (quedan > 0) {
+          this.segundosParaElDuende.set(quedan);
+          return;
+        }
+        this.vueltaDelDuende();
+      });
+  }
+
+  /**
+   * Una vuelta del duende. Se salta la vuelta (y espera a la siguiente) si:
+   *  - la pestaña está escondida: si nadie mira, el duende descansa y no gasta peticiones;
+   *  - ya hay una carga en marcha o un barista está cambiando el estado de un pedido,
+   *    para no pisarle el cambio a medias.
+   */
+  private vueltaDelDuende(): void {
+    if (document.hidden || this.cargando() || this.cambiando().length > 0) {
+      this.segundosParaElDuende.set(SEGUNDOS_DEL_DUENDE);
+      return;
+    }
+    this.actualizar();
   }
 
   /** Pide a la API todos los pedidos del día elegido (en una sola página de hasta 100). */
   actualizar(): void {
+    // al actualizar (a mano o por el duende) la cuenta atrás vuelve a empezar
+    this.segundosParaElDuende.set(SEGUNDOS_DEL_DUENDE);
     this.cargando.set(true);
     this.error.set(null);
     this.pedidoService.listar({ fecha: this.fecha() }, 0, 100).subscribe({
