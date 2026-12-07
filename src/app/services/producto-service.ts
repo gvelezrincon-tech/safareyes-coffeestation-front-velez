@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Page } from '../models/dto/page';
+import { DisponibilidadRequest } from '../models/dto/disponibilidad-dto';
 import { ProductoDTO, ProductoRequest } from '../models/dto/producto-dto';
 import { FiltrosCarta } from '../models/filtros-carta';
 import { Pagina } from '../models/pagina';
@@ -38,5 +39,23 @@ export class ProductoService {
   /** Da de alta un producto nuevo (POST /productos). Devuelve el producto creado, ya con su id. */
   crear(datos: ProductoRequest): Observable<Producto> {
     return this.http.post<ProductoDTO>(this.url, datos).pipe(map(Producto.desdeDto));
+  }
+
+  /** Cambia todos los datos de un producto (PUT /productos/{id}). */
+  actualizar(id: number, datos: ProductoRequest): Observable<Producto> {
+    return this.http.put<ProductoDTO>(`${this.url}/${id}`, datos).pipe(map(Producto.desdeDto));
+  }
+
+  /** Marca un producto como disponible o agotado (PATCH /productos/{id}/disponibilidad). */
+  cambiarDisponibilidad(id: number, disponible: boolean): Observable<Producto> {
+    const cuerpo: DisponibilidadRequest = { disponible };
+    return this.http
+      .patch<ProductoDTO>(`${this.url}/${id}/disponibilidad`, cuerpo)
+      .pipe(map(Producto.desdeDto));
+  }
+
+  /** Baja lógica: el producto deja de salir en la carta (DELETE /productos/{id}, responde 204). */
+  darDeBaja(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
   }
 }

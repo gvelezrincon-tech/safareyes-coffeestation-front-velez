@@ -13,6 +13,17 @@
 } @else if (cargando()) {
   <app-cargando texto="Cargando la carta…" />
 } @else {
+  @if (errorCambio(); as mensaje) {
+    <div class="alert alert-danger alert-dismissible">
+      {{ mensaje }}
+      <button
+        type="button"
+        class="btn-close"
+        aria-label="Cerrar"
+        (click)="errorCambio.set(null)"
+      ></button>
+    </div>
+  }
   <div class="row g-4">
     <div class="col-lg-4">
       <section class="glass p-4">
@@ -29,7 +40,10 @@
                 type="checkbox"
                 role="switch"
                 [checked]="categoria.disponible"
-                (change)="cambiarCategoria(categoria, $any($event.target).checked)"
+                [disabled]="cambiando() === 'c-' + categoria.id"
+                (change)="
+                  cambiarCategoria(categoria, $any($event.target).checked, $any($event.target))
+                "
                 [attr.aria-label]="'Disponible ' + categoria.nombre"
               />
             </div>
@@ -73,7 +87,10 @@
                     type="checkbox"
                     role="switch"
                     [checked]="producto.disponible"
-                    (change)="cambiarProducto(producto, $any($event.target).checked)"
+                    [disabled]="cambiando() === 'p-' + producto.id"
+                    (change)="
+                      cambiarProducto(producto, $any($event.target).checked, $any($event.target))
+                    "
                     [attr.aria-label]="'Disponible ' + producto.nombre"
                   />
                 </div>

@@ -20,6 +20,13 @@
   />
 </form>
 
+@if (aviso(); as a) {
+  <div class="alert alert-{{ a.tipo }} alert-dismissible">
+    {{ a.texto }}
+    <button type="button" class="btn-close" aria-label="Cerrar" (click)="aviso.set(null)"></button>
+  </div>
+}
+
 @if (error(); as mensaje) {
   <app-aviso-error
     [mensaje]="'No se han podido cargar los productos: ' + mensaje"
@@ -90,7 +97,11 @@
               >
                 <i class="bi bi-pencil"></i> Editar
               </a>
-              <button class="btn btn-outline-danger btn-sm ms-1" (click)="darDeBaja(producto)">
+              <button
+                class="btn btn-outline-danger btn-sm ms-1"
+                [disabled]="bajando() === producto.id"
+                (click)="darDeBaja(producto)"
+              >
                 <i class="bi bi-trash"></i> Baja
               </button>
             </td>

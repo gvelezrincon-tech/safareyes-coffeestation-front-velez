@@ -43,6 +43,10 @@ export class GestionCarta implements OnInit {
   readonly totalProductos = signal(0);
   readonly cargando = signal(false);
   readonly error = signal<string | null>(null);
+  /** Mensaje tras dar de baja un producto (bien o mal). */
+  readonly aviso = signal<{ tipo: 'success' | 'danger'; texto: string } | null>(null);
+  /** id del producto que se está dando de baja, para desactivar su botón. */
+  readonly bajando = signal<number | null>(null);
 
   protected texto = '';
   /** Texto de la última búsqueda hecha (el del cuadro puede haber cambiado sin buscar). */
@@ -87,7 +91,30 @@ export class GestionCarta implements OnInit {
     this.cargar();
   }
 
+  /**
+   * Da de baja un producto tras pedir confirmación. Es una baja lógica:
+   * sigue en la base de datos (para los pedidos antiguos) pero deja de salir en la carta.
+   */
   darDeBaja(producto: Producto): void {
-    // siguiente etapa: confirmar y ProductoService.darDeBaja(producto.id)
+    if (!confirm(`¿Dar de baja «${producto.nombre}»? Dejará de salir en la carta.`)) {
+      return;
+    }
+    this.bajando.set(producto.id);
+    this.aviso.set(null);
+    this.productoService.darDeBaja(producto.id).subscribe({
+      next: () => {
+        this.bajando.set(null);
+        this.aviso.set({ tipo: 'success', texto: `«${producto.nombre}» se ha dado de baja.` });
+        // si era el último de la página, se vuelve a la anterior
+        if (this.productos().length === 1 && this.pagina() > 0) {
+          this.pagina.update((p) => p - 1);
+        }
+        this.cargar();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.bajando.set(null);
+        this.aviso.set({ tipo: 'danger', texto: mensajeDeError(err) });
+      },
+    });
   }
 }

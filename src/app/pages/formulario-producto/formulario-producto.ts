@@ -1,8 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { forkJoin, Observable } from 'rxjs';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
+import { Cargando } from '../../components/cargando/cargando';
+import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { Categoria } from '../../models/categoria';
 import { ProductoRequest } from '../../models/dto/producto-dto';
 import { Producto } from '../../models/producto';
@@ -19,7 +22,7 @@ import { validarPrecio } from '../../utils/validaciones';
  *  - edición: /admin/productos/:id/editar  → GET /productos/{id} + PUT /productos/{id} (endpoints 2 y 4)
  */
 @Component({
-  imports: [FormsModule, RouterLink, CabeceraPagina],
+  imports: [FormsModule, RouterLink, CabeceraPagina, Cargando, EstadoVacio],
   selector: 'app-formulario-producto',
   styleUrl: './formulario-producto.scss',
   templateUrl: './formulario-producto.html',
@@ -48,6 +51,8 @@ export class FormularioProducto implements OnInit {
   readonly erroresCampos = signal<Record<string, string>>({});
   /** Producto que se acaba de guardar bien (para el mensaje de éxito). */
   readonly guardado = signal<Producto | null>(null);
+  /** true si en la edición el producto no existe (404). */
+  readonly noEncontrado = signal(false);
 
   /** Datos del formulario, con la misma forma que lo que se envía a la API. */
   protected datos: ProductoRequest = FormularioProducto.vacio();
@@ -58,23 +63,56 @@ export class FormularioProducto implements OnInit {
   }
 
   ngOnInit(): void {
-    this.cargarCategorias();
+    this.cargar();
   }
 
-  /** Carga las categorías para el desplegable. */
-  cargarCategorias(): void {
+  /**
+   * Carga las categorías para el desplegable y, si es una edición, también el producto.
+   * Las dos peticiones van a la vez con forkJoin y el formulario se rellena cuando llegan ambas.
+   */
+  cargar(): void {
     this.cargando.set(true);
     this.error.set(null);
-    this.categoriaService.listar().subscribe({
-      next: (categorias) => {
+    this.noEncontrado.set(false);
+    forkJoin({
+      categorias: this.categoriaService.listar(),
+      producto: this.esEdicion ? this.productoService.obtener(this.id!) : [null],
+    }).subscribe({
+      next: ({ categorias, producto }) => {
         this.categorias.set(categorias);
+        if (producto) {
+          this.datos = this.datosDe(producto, categorias);
+        }
         this.cargando.set(false);
       },
       error: (err: HttpErrorResponse) => {
-        this.error.set('No se han podido cargar las categorías: ' + mensajeDeError(err));
+        if (err.status === 404) {
+          this.noEncontrado.set(true);
+        } else {
+          this.error.set('No se han podido cargar los datos: ' + mensajeDeError(err));
+        }
         this.cargando.set(false);
       },
     });
+  }
+
+  /**
+   * Pasa un producto de la API a los datos del formulario.
+   * La API devuelve la categoría y los alérgenos por nombre, y el formulario trabaja con ids,
+   * así que se buscan en la lista de categorías y en la de alérgenos.
+   */
+  private datosDe(producto: Producto, categorias: Categoria[]): ProductoRequest {
+    const categoria = categorias.find((c) => c.nombre === producto.categoria);
+    const alergenosIds = this.alergenos
+      .filter((a) => producto.contieneAlergeno(a.nombre))
+      .map((a) => a.id);
+    return {
+      nombre: producto.nombre,
+      descripcion: producto.descripcion,
+      precio: producto.precio,
+      categoriaId: categoria?.id ?? 0,
+      alergenosIds,
+    };
   }
 
   /** Marca o desmarca un alérgeno en la lista de ids. */
@@ -108,13 +146,22 @@ export class FormularioProducto implements OnInit {
     this.guardando.set(true);
     this.error.set(null);
     this.erroresCampos.set({});
-    this.productoService.crear(datos).subscribe({
+    // la misma página hace el alta (POST) o la edición (PUT)
+    const peticion: Observable<Producto> = this.esEdicion
+      ? this.productoService.actualizar(this.id!, datos)
+      : this.productoService.crear(datos);
+    peticion.subscribe({
       next: (producto) => {
         this.guardado.set(producto);
         this.guardando.set(false);
-        // se deja el formulario limpio para dar de alta otro
-        this.datos = FormularioProducto.vacio();
-        formulario.resetForm(this.datos);
+        if (this.esEdicion) {
+          // se queda con los datos guardados para seguir editando si hace falta
+          formulario.form.markAsPristine();
+        } else {
+          // se deja el formulario limpio para dar de alta otro
+          this.datos = FormularioProducto.vacio();
+          formulario.resetForm(this.datos);
+        }
       },
       error: (err: HttpErrorResponse) => {
         this.error.set(mensajeDeError(err));
