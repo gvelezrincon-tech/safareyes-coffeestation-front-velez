@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-// import { authGuard, rolGuard } from './guards/auth-guard';   // ← semana del login
+import { authGuard, rolGuard } from './guards/auth-guard';
 
 import { Carta } from './pages/carta/carta';
 import { DetalleProducto } from './pages/detalle-producto/detalle-producto';
@@ -32,21 +32,21 @@ export const routes: Routes = [
     path: 'carrito',
     component: Carrito,
     title: 'Carrito · CoffeeStation',
-    // canActivate: [authGuard, rolGuard],
+    canActivate: [authGuard, rolGuard],
     data: { roles: ['CLIENTE', 'BARISTA'] },
   },
   {
     path: 'mis-pedidos',
     component: MisPedidos,
     title: 'Mis pedidos · CoffeeStation',
-    // canActivate: [authGuard, rolGuard],
+    canActivate: [authGuard, rolGuard],
     data: { roles: ['CLIENTE'] },
   },
   {
     path: 'mis-pedidos/:id',
     component: SeguimientoPedido,
     title: 'Mi turno · CoffeeStation',
-    // canActivate: [authGuard, rolGuard],
+    canActivate: [authGuard, rolGuard],
     data: { roles: ['CLIENTE'] },
   },
 
@@ -55,21 +55,21 @@ export const routes: Routes = [
     path: 'barra',
     component: TableroBarra, // pantalla destacada: se actualiza sola
     title: 'Barra · CoffeeStation',
-    // canActivate: [authGuard, rolGuard],
+    canActivate: [authGuard, rolGuard],
     data: { roles: ['BARISTA', 'ADMIN'] },
   },
   {
     path: 'barra/disponibilidad',
     component: Disponibilidad,
     title: 'Disponibilidad · CoffeeStation',
-    // canActivate: [authGuard, rolGuard],
+    canActivate: [authGuard, rolGuard],
     data: { roles: ['BARISTA', 'ADMIN'] },
   },
 
   // ── Administración (carga diferida: solo se descarga si entra un ADMIN) ──
   {
     path: 'admin',
-    // canActivate: [authGuard, rolGuard],
+    canActivate: [authGuard, rolGuard],
     data: { roles: ['ADMIN'] },
     children: [
       {

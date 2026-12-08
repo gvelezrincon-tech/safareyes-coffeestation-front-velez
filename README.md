@@ -90,15 +90,34 @@ La API está en el repositorio
    DB_URL=jdbc:postgresql://localhost:5432/postgres
    DB_USER=tu_usuario
    DB_PASSWORD=tu_contraseña
+   JWT_SECRET=una_clave_de_al_menos_32_caracteres
    ```
+
+   `JWT_SECRET` es la clave con la que se firman los tokens. Si no se pone, el back se inventa una al
+   arrancar: funciona, pero cada vez que se reinicia hay que volver a entrar.
 
 4. **Arrancar** la aplicación desde IntelliJ o con `./mvnw spring-boot:run` (en Windows `mvnw.cmd spring-boot:run`).
    La API queda en **http://localhost:8081/api/v1**. Se puede probar con la colección de Postman de `docs/postman`.
 
 Con la API arrancada en el puerto 8081 y el front con `npm start` en el 4200, la carta ya sale con los datos de la base.
 
-> **Pendiente en el back:** el inicio de sesión necesita el endpoint `POST /api/v1/auth/login` con JWT.
-> Para la versión de producción (sin el proxy de desarrollo) la API también tendrá que permitir CORS.
+## Inicio de sesión
+
+Se entra con `POST /api/v1/auth/login` y la API devuelve un token JWT que dura 60 minutos.
+Los clientes entran con su email y el personal con su nombre de usuario. Usuarios de prueba
+(todos con la contraseña `cambiar123`):
+
+| Rol     | Usuario               |
+| ------- | --------------------- |
+| ADMIN   | `laura.mendez`        |
+| BARISTA | `barista.pablo`       |
+| CLIENTE | `ana.lopez@correo.es` |
+
+- La sesión se guarda en `sessionStorage` (`AuthService`) y se cierra sola cuando caduca el token.
+- `authInterceptor` añade la cabecera `Authorization: Bearer ...` a cada petición; si la API responde
+  401, cierra la sesión y manda al login para volver después a la misma página.
+- `authGuard` pide sesión iniciada y `rolGuard` mira los roles de `data.roles` de cada ruta.
+- Al registrarse se crea una cuenta de CLIENTE y se entra directamente.
 
 ## Estructura
 

@@ -7,6 +7,7 @@ import { EstadoVacio } from '../../components/estado-vacio/estado-vacio';
 import { LineaCarrito } from '../../components/linea-carrito/linea-carrito';
 import { ValidarCuponResponse } from '../../models/dto/cupon-dto';
 import { LineaCarrito as Linea } from '../../models/linea-carrito';
+import { AuthService } from '../../services/auth-service';
 import { CarritoService } from '../../services/carrito-service';
 import { CuponService } from '../../services/cupon-service';
 import { PedidoService } from '../../services/pedido-service';
@@ -36,6 +37,9 @@ export class Carrito {
   private readonly cuponService = inject(CuponService);
   private readonly pedidoService = inject(PedidoService);
   private readonly router = inject(Router);
+
+  /** El barista toma pedidos en barra: es el único que ve el campo del DNI de socio. */
+  protected readonly esBarista = inject(AuthService).tieneRol('BARISTA');
 
   /** Fotos de Unsplash para la portada. */
   protected readonly fotos = FOTOS;
@@ -114,7 +118,8 @@ export class Carrito {
   }
 
   /**
-   * Envía el pedido a la API. Si va bien, vacía el carrito y lleva al seguimiento del turno;
+   * Envía el pedido a la API. Si va bien, vacía el carrito y lleva al seguimiento del turno
+   * (o al tablero si lo ha tomado el barista);
    * si no, muestra el motivo (producto agotado, cupón no válido…) y el carrito se queda como estaba.
    */
   hacerPedido(): void {
@@ -134,7 +139,7 @@ export class Carrito {
       next: (pedido) => {
         this.carrito.vaciar();
         this.enviando.set(false);
-        this.router.navigate(['/mis-pedidos', pedido.id]);
+        this.router.navigate(this.esBarista ? ['/barra'] : ['/mis-pedidos', pedido.id]);
       },
       error: (err: HttpErrorResponse) => {
         // en los 400 se juntan los mensajes de cada campo para que se vea qué falla

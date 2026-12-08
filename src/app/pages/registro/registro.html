@@ -18,7 +18,9 @@
             required
             autocomplete="name"
             [(ngModel)]="datos.nombre"
+            [class.is-invalid]="erroresCampos()['nombre']"
           />
+          <div class="invalid-feedback">{{ erroresCampos()['nombre'] }}</div>
         </div>
         <div class="mb-3">
           <label for="email" class="form-label">Email</label>
@@ -43,10 +45,14 @@
               type="password"
               class="form-control"
               required
-              minlength="6"
+              minlength="8"
+              maxlength="72"
               autocomplete="new-password"
               [(ngModel)]="datos.password"
+              [class.is-invalid]="erroresCampos()['password']"
             />
+            <div class="form-text text-suave">Mínimo 8 caracteres.</div>
+            <div class="invalid-feedback">{{ erroresCampos()['password'] }}</div>
           </div>
           <div class="col-sm-6">
             <label for="repetir" class="form-label">Repite la contraseña</label>
@@ -58,20 +64,25 @@
               required
               autocomplete="new-password"
               [(ngModel)]="repetirPassword"
+              [class.is-invalid]="noCoinciden()"
             />
+            <div class="invalid-feedback">Las contraseñas no coinciden</div>
           </div>
         </div>
         <div class="mb-3">
-          <label for="dni" class="form-label"
-            >DNI <span class="text-suave text-lowercase">(opcional)</span></label
-          >
+          <label for="dni" class="form-label">DNI</label>
           <input
             id="dni"
             name="dni"
             class="form-control"
             placeholder="12345678Z"
+            required
             [(ngModel)]="datos.dni"
+            [class.is-invalid]="dniIncorrecto() || erroresCampos()['dni']"
           />
+          <div class="invalid-feedback">
+            {{ erroresCampos()['dni'] ?? '8 números y la letra correcta (12345678Z)' }}
+          </div>
           <div class="form-text text-suave">
             Si eres socio de FitZone, tendrás un 10 % de descuento.
           </div>
@@ -83,8 +94,11 @@
         <button
           type="submit"
           class="btn btn-cafe btn-lg w-100 mt-2"
-          [disabled]="formulario.invalid || enviando()"
+          [disabled]="formulario.invalid || noCoinciden() || dniIncorrecto() || enviando()"
         >
+          @if (enviando()) {
+            <span class="spinner-border spinner-border-sm"></span>
+          }
           Registrarme
         </button>
         <p class="text-center small text-suave mt-4 mb-0">

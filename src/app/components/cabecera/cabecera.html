@@ -17,78 +17,98 @@
 
       <div class="collapse navbar-collapse" id="menuPrincipal">
         <ul class="navbar-nav me-auto ms-lg-3 gap-lg-1">
-          @for (enlace of cliente; track enlace.ruta) {
-            <li class="nav-item">
-              <a class="nav-link" [routerLink]="enlace.ruta" routerLinkActive="active">{{
-                enlace.texto
-              }}</a>
-            </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/carta" routerLinkActive="active">Carta</a>
+          </li>
+          @if (auth.tieneRol('CLIENTE')) {
+            @for (enlace of cliente; track enlace.ruta) {
+              <li class="nav-item">
+                <a class="nav-link" [routerLink]="enlace.ruta" routerLinkActive="active">{{
+                  enlace.texto
+                }}</a>
+              </li>
+            }
           }
 
           <!-- Personal de barra -->
-          <li class="nav-item dropdown">
-            <a
-              class="nav-link dropdown-toggle"
-              href="#"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-              >Barra</a
-            >
-            <ul class="dropdown-menu">
-              @for (enlace of personal; track enlace.ruta) {
-                <li>
-                  <a
-                    class="dropdown-item"
-                    [routerLink]="enlace.ruta"
-                    routerLinkActive="active"
-                    [routerLinkActiveOptions]="{ exact: true }"
-                    >{{ enlace.texto }}</a
-                  >
-                </li>
-              }
-            </ul>
-          </li>
+          @if (auth.tieneRol('BARISTA', 'ADMIN')) {
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                >Barra</a
+              >
+              <ul class="dropdown-menu">
+                @for (enlace of personal; track enlace.ruta) {
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      [routerLink]="enlace.ruta"
+                      routerLinkActive="active"
+                      [routerLinkActiveOptions]="{ exact: true }"
+                      >{{ enlace.texto }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            </li>
+          }
 
           <!-- Administración -->
-          <li class="nav-item dropdown">
-            <a
-              class="nav-link dropdown-toggle"
-              href="#"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-              >Administración</a
-            >
-            <ul class="dropdown-menu">
-              @for (enlace of admin; track enlace.ruta) {
-                <li>
-                  <a
-                    class="dropdown-item"
-                    [routerLink]="enlace.ruta"
-                    routerLinkActive="active"
-                    [routerLinkActiveOptions]="{ exact: true }"
-                    >{{ enlace.texto }}</a
-                  >
-                </li>
-              }
-            </ul>
-          </li>
+          @if (auth.tieneRol('ADMIN')) {
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                >Administración</a
+              >
+              <ul class="dropdown-menu">
+                @for (enlace of admin; track enlace.ruta) {
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      [routerLink]="enlace.ruta"
+                      routerLinkActive="active"
+                      [routerLinkActiveOptions]="{ exact: true }"
+                      >{{ enlace.texto }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            </li>
+          }
         </ul>
 
         <!-- Carrito y sesión -->
         <div class="d-flex align-items-center gap-2 pb-3 pb-lg-0">
-          <a
-            class="btn-icono position-relative"
-            routerLink="/carrito"
-            [attr.aria-label]="'Carrito, ' + carrito.totalUnidades() + ' productos'"
-            ><i class="bi bi-cart3 fs-5"></i>
-            @if (carrito.totalUnidades() > 0) {
-              <span class="contador">{{ carrito.totalUnidades() }}</span>
-            }
-          </a>
-          <a class="btn btn-outline-secondary btn-sm" routerLink="/login">Entrar</a>
-          <a class="btn btn-cafe btn-sm" routerLink="/registro">Registro</a>
+          @if (!auth.estaAutenticado() || auth.tieneRol('CLIENTE', 'BARISTA')) {
+            <a
+              class="btn-icono position-relative"
+              routerLink="/carrito"
+              [attr.aria-label]="'Carrito, ' + carrito.totalUnidades() + ' productos'"
+              ><i class="bi bi-cart3 fs-5"></i>
+              @if (carrito.totalUnidades() > 0) {
+                <span class="contador">{{ carrito.totalUnidades() }}</span>
+              }
+            </a>
+          }
+          @if (auth.usuario(); as usuario) {
+            <span class="usuario small text-suave" [title]="usuario.rol">
+              <i class="bi bi-person-circle me-1"></i>{{ usuario.nombre }}
+            </span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="auth.logout()">
+              Salir
+            </button>
+          } @else {
+            <a class="btn btn-outline-secondary btn-sm" routerLink="/login">Entrar</a>
+            <a class="btn btn-cafe btn-sm" routerLink="/registro">Registro</a>
+          }
         </div>
       </div>
     </div>

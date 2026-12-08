@@ -1,33 +1,38 @@
 /**
  * DTO de autenticación (POST /api/v1/auth/login y POST /api/v1/auth/registro).
- * OJO: estos endpoints todavía no están hechos en el back; cuando lo estén,
- * revisar que los nombres de los campos coinciden.
  */
 
 /** Roles de CoffeeStation. */
 export type Rol = 'ADMIN' | 'BARISTA' | 'CLIENTE';
 
-/** Petición de login. */
+/** Petición de login: "usuario" es el email (clientes) o el nombre de usuario (personal). */
 export interface LoginRequest {
-  email: string;
+  usuario: string;
   password: string;
-}
-
-/** Respuesta del servidor al hacer login (el token JWT caduca a los 60 minutos). */
-export interface LoginResponse {
-  token: string;
 }
 
 /** Petición de registro: alta de un usuario con rol CLIENTE. */
 export interface RegistroRequest {
   nombre: string;
   email: string;
+  dni: string;
   password: string;
-  dni?: string; // opcional: para el descuento de socio FitZone
 }
 
-/** Datos del usuario que mantiene la aplicación mientras dura la sesión. */
+/** Datos del usuario que devuelve la API junto al token. */
 export interface UsuarioSesion {
-  email: string;
+  id: number;
+  nombre: string;
   rol: Rol;
+  email: string | null;
+  clienteId: number | null;
+}
+
+/** Respuesta de login y registro (el token JWT caduca a los 60 minutos). */
+export interface AuthResponse {
+  token: string;
+  tipo: string;
+  /** Segundos de validez del token. */
+  expiraEn: number;
+  usuario: UsuarioSesion;
 }

@@ -10,16 +10,16 @@
         <p class="text-center text-suave mb-4">Entra para pedir y seguir tus pedidos.</p>
 
         <div class="mb-3">
-          <label for="email" class="form-label">Email</label>
+          <label for="usuario" class="form-label">Email o usuario</label>
           <input
-            id="email"
-            name="email"
-            type="email"
+            id="usuario"
+            name="usuario"
             class="form-control"
             required
             autocomplete="username"
-            [(ngModel)]="datos.email"
+            [(ngModel)]="datos.usuario"
           />
+          <div class="form-text text-suave">El personal entra con su nombre de usuario.</div>
         </div>
         <div class="mb-3">
           <label for="password" class="form-label">Contraseña</label>

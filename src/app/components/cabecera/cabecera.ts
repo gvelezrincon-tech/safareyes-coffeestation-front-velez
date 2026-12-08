@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../services/auth-service';
 import { CarritoService } from '../../services/carrito-service';
 import { Logo } from '../logo/logo';
 
@@ -11,8 +12,7 @@ interface EnlaceMenu {
 
 /**
  * Barra de navegación fija de la aplicación.
- * De momento muestra las opciones de todos los roles; en la semana del login cada grupo
- * se mostrará solo al rol que pueda usarlo (con @if y AuthService).
+ * Cada grupo de opciones solo lo ve el rol que puede usarlo; la carta la ve todo el mundo.
  */
 @Component({
   imports: [RouterLink, RouterLinkActive, Logo],
@@ -23,11 +23,9 @@ interface EnlaceMenu {
 export class Cabecera {
   /** Para mostrar cuántas unidades hay en el carrito junto al icono. */
   protected readonly carrito = inject(CarritoService);
+  protected readonly auth = inject(AuthService);
 
-  readonly cliente: EnlaceMenu[] = [
-    { texto: 'Carta', ruta: '/carta' },
-    { texto: 'Mis pedidos', ruta: '/mis-pedidos' },
-  ];
+  readonly cliente: EnlaceMenu[] = [{ texto: 'Mis pedidos', ruta: '/mis-pedidos' }];
   readonly personal: EnlaceMenu[] = [
     { texto: 'Tablero', ruta: '/barra' },
     { texto: 'Disponibilidad', ruta: '/barra/disponibilidad' },

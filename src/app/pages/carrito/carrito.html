@@ -58,26 +58,28 @@
           }
         </form>
 
-        <!-- DNI de socio FitZone (lo rellena el barista) -->
-        <div class="mb-4">
-          <label for="dni" class="form-label"
-            >DNI de socio FitZone <span class="text-suave text-lowercase">(opcional)</span></label
-          >
-          <input
-            id="dni"
-            name="dni"
-            class="form-control"
-            placeholder="12345678Z"
-            [ngModel]="dniSocio()"
-            (ngModelChange)="dniSocio.set($event)"
-            [class.is-invalid]="dniIncorrecto()"
-            [class.is-valid]="dniValido()"
-          />
-          <div class="invalid-feedback">8 números y la letra correcta (12345678Z)</div>
-          <div class="form-text text-suave">
-            10 % de descuento. No se acumula con el cupón: se aplica el mayor.
+        <!-- DNI de socio FitZone (solo lo rellena el barista) -->
+        @if (esBarista) {
+          <div class="mb-4">
+            <label for="dni" class="form-label"
+              >DNI de socio FitZone <span class="text-suave text-lowercase">(opcional)</span></label
+            >
+            <input
+              id="dni"
+              name="dni"
+              class="form-control"
+              placeholder="12345678Z"
+              [ngModel]="dniSocio()"
+              (ngModelChange)="dniSocio.set($event)"
+              [class.is-invalid]="dniIncorrecto()"
+              [class.is-valid]="dniValido()"
+            />
+            <div class="invalid-feedback">8 números y la letra correcta (12345678Z)</div>
+            <div class="form-text text-suave">
+              10 % de descuento. No se acumula con el cupón: se aplica el mayor.
+            </div>
           </div>
-        </div>
+        }
 
         <!-- Importes -->
         <dl class="importes mb-0">
