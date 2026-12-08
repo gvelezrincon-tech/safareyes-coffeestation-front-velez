@@ -20,11 +20,11 @@ import {
   formatearPrecio,
   mejorDescuento,
 } from '../../utils/precios';
-import { normalizarCodigoCupon, normalizarDni, validarDni } from '../../utils/validaciones';
+import { normalizarCodigoCupon } from '../../utils/validaciones';
 
 /**
  * Carrito con cupón (endpoints 14: validar cupón y 9: crear pedido).
- * Lo usan el cliente desde la app y el barista en la barra (este puede indicar el DNI de socio FitZone).
+ * Lo usan el cliente desde la app y el barista en la barra.
  */
 @Component({
   imports: [FormsModule, RouterLink, CabeceraPagina, LineaCarrito, EstadoVacio],
@@ -38,7 +38,7 @@ export class Carrito {
   private readonly pedidoService = inject(PedidoService);
   private readonly router = inject(Router);
 
-  /** El barista toma pedidos en barra: es el único que ve el campo del DNI de socio. */
+  /** El barista toma pedidos en barra: al terminar vuelve al tablero en vez de al seguimiento. */
   protected readonly esBarista = inject(AuthService).tieneRol('BARISTA');
 
   /** Fotos de Unsplash para la portada. */
@@ -58,20 +58,10 @@ export class Carrito {
 
   // campos del formulario
   protected codigoCupon = '';
-  protected readonly dniSocio = signal('');
 
-  /** true si se ha escrito un DNI y es correcto (formato y letra). */
-  readonly dniValido = computed(() => validarDni(this.dniSocio()));
-  /** true si hay un DNI escrito pero está mal. */
-  readonly dniIncorrecto = computed(() => this.dniSocio().trim() !== '' && !this.dniValido());
-
-  /** Descuento orientativo: el mayor entre el del cupón y el 10 % de socio (no se acumulan). */
+  /** Descuento orientativo del cupón (nunca más que el subtotal). */
   readonly descuento = computed(() =>
-    mejorDescuento(
-      this.subtotal(),
-      this.cupon()?.valido ? this.cupon()!.descuento : 0,
-      this.dniValido(),
-    ),
+    mejorDescuento(this.subtotal(), this.cupon()?.valido ? this.cupon()!.descuento : 0, false),
   );
   readonly total = computed(() => calcularTotal(this.subtotal(), this.descuento()));
   readonly base = computed(() => calcularBase(this.total()));
@@ -123,14 +113,9 @@ export class Carrito {
    * si no, muestra el motivo (producto agotado, cupón no válido…) y el carrito se queda como estaba.
    */
   hacerPedido(): void {
-    if (this.dniIncorrecto()) {
-      this.error.set('Revisa el DNI de socio: tiene que tener 8 números y la letra correcta.');
-      return;
-    }
     const codigo = normalizarCodigoCupon(this.codigoCupon);
     const datos = this.carrito.aPedidoRequest({
       codigoCupon: this.cupon()?.valido ? codigo : undefined,
-      dniSocio: this.dniValido() ? normalizarDni(this.dniSocio()) : undefined,
     });
 
     this.enviando.set(true);
