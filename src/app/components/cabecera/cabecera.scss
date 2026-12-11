@@ -54,3 +54,9 @@
     color: var(--cs-amber);
   }
 }
+
+/* nombre del usuario con sesión, en claro sobre la cabecera oscura */
+.usuario {
+  color: rgba(241, 234, 216, 0.75);
+  white-space: nowrap;
+}

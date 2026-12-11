@@ -99,7 +99,7 @@
             </a>
           }
           @if (auth.usuario(); as usuario) {
-            <span class="usuario small text-suave" [title]="usuario.rol">
+            <span class="usuario small" [title]="usuario.rol">
               <i class="bi bi-person-circle me-1"></i>{{ usuario.nombre }}
             </span>
             <button type="button" class="btn btn-outline-secondary btn-sm" (click)="auth.logout()">
